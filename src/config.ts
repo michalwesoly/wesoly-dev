@@ -8,7 +8,7 @@ export const SITE = {
     "Security engineer in incident response. Writing about detection, incident response and the security of AI systems.",
   location: "Poznań, Poland",
   email: "michal@wesoly.dev",
-  github: "", // e.g. "https://github.com/your-username"
+  github: "https://github.com/michalwesoly",
   linkedin: "", // e.g. "https://www.linkedin.com/in/your-username"
   // Optional PGP block on the contact page. Leave fingerprint empty to hide it.
   pgp: {
