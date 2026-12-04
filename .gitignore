@@ -29,3 +29,6 @@ secrets/
 .DS_Store
 Thumbs.db
 .idea/
+
+# private local notes (never pushed)
+*.local.md

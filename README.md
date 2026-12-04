@@ -1,33 +1,46 @@
 # wesoly.dev
 
-Personal site of Michał Wesoły: bio, projects and a blog. Built with [Astro](https://astro.build) and Tailwind CSS, hosted on Cloudflare Pages. Fully static: no server code, no trackers, no external fonts or scripts.
+Source for [wesoly.dev](https://wesoly.dev), the personal site of Michał Wesoły, a security engineer working in incident response. It has a short bio, a project portfolio and a blog about incident response, detection and the security of AI systems.
 
-## Run it locally
+## How it's built
 
-```powershell
-npm install
-npm run dev      # preview at http://localhost:4321 (drafts are shown here)
-npm run build    # production build into dist/ (drafts are left out)
-```
+- **[Astro](https://astro.build)** with fully static output: no server code, functions or workers.
+- **Tailwind CSS** for styling. Fonts are self-hosted (Source Serif 4, Inter, JetBrains Mono).
+- **Markdown** content collections for blog posts and projects, with an RSS feed at `/rss.xml`.
+- **Cloudflare Pages** for hosting, with Cloudflare Web Analytics as the only analytics.
 
-## Write a blog post
-
-1. Copy `src/content/blog/_template.md` and rename it. The file name becomes the URL: `my-post.md` is published at `/blog/my-post/`.
-2. Fill in `title`, `description`, `pubDate` (YYYY-MM-DD) and `tags`.
-3. Write the post in Markdown below the `---` line.
-4. Keep `draft: true` while writing: you can see it in `npm run dev`, but it is not published. Set `draft: false` to publish.
-
-New posts appear automatically on the home page (latest three), on `/blog` and in the RSS feed at `/rss.xml`.
-
-## Add a project
-
-Copy `src/content/projects/_template.md`, rename it and fill in the fields. `featured: true` shows it on the home page (the first two). The tag filter on `/projects` appears once there are more than two projects.
-
-## Site settings
-
-`src/config.ts` holds the email, GitHub, LinkedIn and optional PGP details used across the site. Empty values are hidden.
+Nothing loads from third parties at runtime: no trackers, embeds, external scripts or web fonts.
 
 ## Security
 
-- `public/_headers`: Content-Security-Policy, HSTS and other response headers, applied by Cloudflare Pages.
-- `public/.well-known/security.txt`: security contact. **Renew the `Expires` date every year.**
+The site is small, but it is set up the way I'd expect any production site to be:
+
+- A strict **Content-Security-Policy** (`default-src 'self'`). The build ships no inline scripts or styles, so the policy needs no `unsafe-inline`.
+- **HSTS** with preload, plus `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and `X-Frame-Options`. See [`public/_headers`](public/_headers).
+- A **security.txt** at [`/.well-known/security.txt`](public/.well-known/security.txt).
+- **Dependabot** keeps dependencies up to date.
+
+Found a security issue? Please email michal@wesoly.dev rather than opening a public issue.
+
+## Running locally
+
+Requires Node.js 22.
+
+```sh
+npm install
+npm run dev     # http://localhost:4321
+npm run build   # static output in dist/
+```
+
+## Layout
+
+```
+src/
+  content/blog/       blog posts (Markdown)
+  content/projects/   project cards (Markdown)
+  pages/              routes
+  components/         UI components
+  layouts/            page layout
+  styles/global.css   design tokens and base styles
+public/               static files, _headers, security.txt
+```
