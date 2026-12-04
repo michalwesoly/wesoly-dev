@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostRow from "../../components/PostRow.astro";
+import EmptyNote from "../../components/EmptyNote.astro";
+import { getPosts } from "../../lib/content";
+
+const posts = await getPosts();
+---
+
+<BaseLayout
+  title="Blog"
+  description="Writing about incident response, detection, and the security of AI systems."
+>
+  <section class="max-w-[720px] pt-20 pb-14 sm:pt-24">
+    <p class="eyebrow mb-5">Blog</p>
+    <h1
+      class="mb-5 font-serif text-[38px] leading-[1.12] font-medium tracking-[-0.02em] sm:text-5xl"
+    >
+      Writing.
+    </h1>
+    <p class="text-[19px] text-ink-soft">
+      Notes from incident response and detection, and what changes when the systems we defend are
+      built on AI. Subscribe with <a href="/rss.xml">RSS</a>.
+    </p>
+  </section>
+
+  <section class="border-t border-line pb-24">
+    {
+      posts.length ? (
+        <div class="flex flex-col">
+          {posts.map((post) => (
+            <PostRow post={post} />
+          ))}
+        </div>
+      ) : (
+        <div class="pt-8">
+          <EmptyNote label="Coming soon">The first posts are on their way.</EmptyNote>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

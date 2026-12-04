@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import EmptyNote from "../components/EmptyNote.astro";
+import { getProjects } from "../lib/content";
+
+const projects = await getProjects();
+const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
+// The filter only makes sense once there are a few projects to choose from.
+const showFilter = projects.length > 2 && tags.length > 1;
+
+const chip =
+  "min-h-11 cursor-pointer rounded-full border px-4 font-mono text-[13px] border-line-strong bg-transparent text-ink hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg";
+---
+
+<BaseLayout
+  title="Projects"
+  description="Open-source tools, playbooks and experiments from incident response and detection."
+>
+  <section class="max-w-[720px] pt-20 pb-14 sm:pt-24">
+    <p class="eyebrow mb-5">Projects</p>
+    <h1
+      class="mb-5 font-serif text-[38px] leading-[1.12] font-medium tracking-[-0.02em] sm:text-5xl"
+    >
+      Tools, playbooks and experiments.
+    </h1>
+    <p class="text-[19px] text-ink-soft">
+      Open-source work from incident response and detection, with a focus on systems that use AI.
+      Everything here lives on GitHub.
+    </p>
+  </section>
+
+  {
+    showFilter && (
+      <div id="project-filter" class="flex flex-wrap gap-2.5 pb-8" role="group" aria-label="Filter by tag" hidden>
+        <button type="button" class={chip} data-filter="" aria-pressed="true">
+          All
+        </button>
+        {tags.map((tag) => (
+          <button type="button" class={chip} data-filter={tag} aria-pressed="false">
+            {tag}
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="grid grid-cols-1 gap-6 pb-24 md:grid-cols-2">
+    {projects.map((project) => <ProjectCard project={project} showRepo />)}
+    <EmptyNote label="Next">More projects are on the way.</EmptyNote>
+  </div>
+</BaseLayout>
+
+<script>
+  // Tag filter: shows only the cards whose tags include the chosen one.
+  // Without JavaScript the buttons stay hidden and every project is shown.
+  const filter = document.getElementById("project-filter");
+  if (filter) {
+    filter.hidden = false;
+    const buttons = filter.querySelectorAll<HTMLButtonElement>("button[data-filter]");
+    const cards = document.querySelectorAll<HTMLElement>("[data-project]");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const tag = button.dataset.filter ?? "";
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        cards.forEach((card) => {
+          const tags: string[] = JSON.parse(card.dataset.tags ?? "[]");
+          card.hidden = tag !== "" && !tags.includes(tag);
+        });
+      });
+    });
+  }
+</script>

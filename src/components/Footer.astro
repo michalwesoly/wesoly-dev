@@ -1,0 +1,26 @@
+---
+import { SITE } from "../config";
+
+const year = new Date().getFullYear();
+const links = [
+  { href: SITE.github, label: "GitHub" },
+  { href: SITE.linkedin, label: "LinkedIn" },
+  { href: "/rss.xml", label: "RSS" },
+].filter((link) => link.href);
+---
+
+<footer
+  class="flex flex-wrap justify-between gap-4 border-t border-line pt-8 pb-12 text-sm text-muted"
+>
+  <span>&copy; {year} {SITE.name}</span>
+  <span class="flex flex-wrap gap-x-6 gap-y-2">
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    {
+      links.map(({ href, label }) => (
+        <a href={href} class="text-muted hover:text-accent-hover">
+          {label}
+        </a>
+      ))
+    }
+  </span>
+</footer>

@@ -1,0 +1,32 @@
+---
+import type { Project } from "../lib/content";
+import { STATUS_LABEL } from "../lib/content";
+
+interface Props {
+  project: Project;
+  /** Show the "GitHub" marker in the top-right corner (projects page). */
+  showRepo?: boolean;
+  /** Where the card links to when there is no repo. */
+  fallbackHref?: string;
+}
+
+const { project, showRepo = false, fallbackHref } = Astro.props;
+const { name, description, status, repo, stack, tags } = project.data;
+const href = repo ?? fallbackHref;
+const Tag = href ? "a" : "div";
+---
+
+<Tag
+  href={href}
+  data-project
+  data-tags={JSON.stringify(tags)}
+  class="card-link flex flex-col gap-3 rounded-lg border border-line bg-surface p-6 sm:p-7"
+>
+  <span class="label flex justify-between gap-3">
+    <span class={status === "planned" ? "text-muted" : "text-accent"}>{STATUS_LABEL[status]}</span>
+    {showRepo && repo && <span class="text-muted">GitHub &#8599;</span>}
+  </span>
+  <span class="font-mono text-lg font-medium">{name}</span>
+  <span class="text-base text-ink-soft">{description}</span>
+  {stack.length > 0 && <span class="font-mono text-xs text-muted">{stack.join(" · ")}</span>}
+</Tag>

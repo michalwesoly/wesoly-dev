@@ -1,0 +1,32 @@
+---
+import { NAV, SITE } from "../config";
+
+const path = Astro.url.pathname.replace(/\/$/, "");
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header
+  class="flex flex-wrap items-center justify-between gap-4 border-b border-line py-8 text-[15px]"
+>
+  <a
+    href="/"
+    class="font-serif text-[22px] font-semibold tracking-[-0.01em] text-ink hover:text-ink hover:no-underline"
+    >{SITE.name}</a
+  >
+  <nav aria-label="Main" class="flex flex-wrap gap-x-7 gap-y-2">
+    {
+      NAV.map(({ href, label }) => (
+        <a
+          href={href}
+          aria-current={isActive(href) ? "page" : undefined}
+          class:list={[
+            "text-ink hover:text-accent",
+            isActive(href) && "border-b border-ink hover:no-underline",
+          ]}
+        >
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
