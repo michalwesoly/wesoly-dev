@@ -9,7 +9,7 @@ export const SITE = {
   location: "Poznań, Poland",
   email: "michal@wesoly.dev",
   github: "https://github.com/michalwesoly",
-  linkedin: "", // e.g. "https://www.linkedin.com/in/your-username"
+  linkedin: "https://www.linkedin.com/in/michalwesoly",
   // Optional PGP block on the contact page. Leave fingerprint empty to hide it.
   pgp: {
     fingerprint: "",
