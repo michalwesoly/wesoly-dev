@@ -37,7 +37,7 @@ const links = [
         <span class="font-serif text-[26px] leading-[1.2] break-all text-accent sm:text-[30px]"
           >{SITE.email}</span
         >
-        <span class="text-[15px] text-ink-soft">I usually reply within a few days.</span>
+        <span class="text-[15px] text-ink-soft">I usually reply within the same day.</span>
       </a>
 
       {
@@ -55,20 +55,6 @@ const links = [
             </span>
           </a>
         ))
-      }
-
-      {
-        SITE.pgp.fingerprint && (
-          <div class="mt-8 rounded-lg border border-dashed border-line-strong px-6 py-5">
-            <p class="label mb-2 text-muted">PGP key</p>
-            <p class="mb-2 font-mono text-sm break-all">{SITE.pgp.fingerprint}</p>
-            {SITE.pgp.keyUrl && (
-              <a href={SITE.pgp.keyUrl} class="text-[15px]">
-                Download public key
-              </a>
-            )}
-          </div>
-        )
       }
     </section>
   </div>
