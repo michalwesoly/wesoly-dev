@@ -1,4 +1,4 @@
-# Cloudflare Pages response headers. See CLAUDE.md "Security baseline".
+# Cloudflare Pages response headers.
 # The CSP allows only this site, plus the Cloudflare Web Analytics beacon
 # (script from static.cloudflareinsights.com, reports to cloudflareinsights.com).
 

@@ -32,3 +32,5 @@ Thumbs.db
 
 # private local notes (never pushed)
 *.local.md
+CLAUDE.md
+KICKOFF.md

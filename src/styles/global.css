@@ -6,7 +6,7 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 
-/* Design tokens from CLAUDE.md. Tailwind turns these into classes like bg-bg, text-ink, border-line. */
+/* Design tokens. Tailwind turns these into classes like bg-bg, text-ink, border-line. */
 @theme {
   --color-bg: #f6f3ec;
   --color-surface: #ede8dd;
