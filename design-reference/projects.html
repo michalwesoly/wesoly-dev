@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wesoly.dev — Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EC}
+a{color:#A8502E;text-decoration:none}a:hover{color:#7E3A20;text-decoration:underline}
+</style>
+</head>
+<body>
+<div style="background: #F6F3EC; color: #1E1D1A; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.65; min-height: 100%;">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 32px; box-sizing: border-box;">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 32px 0; border-bottom: 1px solid #DCD5C7; font-size: 15px;">
+<a href="home.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #1E1D1A;">Michał Wesoły</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px;">
+<a href="#" style="color: #1E1D1A;">About</a>
+<a href="#" style="color: #1E1D1A; border-bottom: 1px solid #1E1D1A;">Projects</a>
+<a href="blog-post.html" style="color: #1E1D1A;">Blog</a>
+<a href="#" style="color: #1E1D1A;">Contact</a>
+</nav>
+</header>
+
+<section style="padding: 96px 0 56px; max-width: 720px;">
+<p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #A8502E;">PROJECTS</p>
+<h1 style="margin: 0 0 20px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 48px; line-height: 1.12; letter-spacing: -0.02em;">Tools, playbooks and experiments.</h1>
+<p style="margin: 0; font-size: 19px; color: #3A3833;">Open-source work from incident response and detection, with a focus on systems that use AI. Everything here lives on GitHub.</p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px;">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #1E1D1A; background: #1E1D1A; color: #F6F3EC; font: inherit; cursor: pointer;">All</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #C9C0AE; background: transparent; color: #1E1D1A; font: inherit; cursor: pointer;">Incident response</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #C9C0AE; background: transparent; color: #1E1D1A; font: inherit; cursor: pointer;">Detection</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #C9C0AE; background: transparent; color: #1E1D1A; font: inherit; cursor: pointer;">AI security</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; padding-bottom: 96px;">
+<a href="#" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #EDE8DD; border: 1px solid #DCD5C7; border-radius: 8px; color: #1E1D1A;">
+<span style="display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em;"><span style="color: #A8502E;">IN PROGRESS</span><span style="color: #6E6A61;">GitHub ↗</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 500;">llm-ir-playbooks</span>
+<span style="font-size: 16px; color: #3A3833;">Incident response playbooks for LLM and agent incidents: prompt injection, data leakage through tools, compromised plugins. Mapped to MITRE ATLAS and ATT&amp;CK.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6A61;">Markdown · YAML · ATLAS</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #EDE8DD; border: 1px solid #DCD5C7; border-radius: 8px; color: #1E1D1A;">
+<span style="display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em;"><span style="color: #6E6A61;">PLANNED</span><span style="color: #6E6A61;">GitHub ↗</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 500;">ai-tool-telemetry</span>
+<span style="font-size: 16px; color: #3A3833;">A logging schema and sample detections for AI assistant and agent activity, with hunting queries in KQL and SPL.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6A61;">KQL · SPL · Go</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #EDE8DD; border: 1px solid #DCD5C7; border-radius: 8px; color: #1E1D1A;">
+<span style="display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em;"><span style="color: #A8502E;">LIVE</span><span style="color: #6E6A61;">GitHub ↗</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 500;">wesoly.dev</span>
+<span style="font-size: 16px; color: #3A3833;">This site: Astro on Cloudflare Pages with strict security headers, self-hosted fonts and no trackers.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6A61;">Astro · TypeScript · Cloudflare</span>
+</a>
+<div style="display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 28px; border: 1px dashed #C9C0AE; border-radius: 8px; color: #6E6A61;">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em;">NEXT</span>
+<span style="font-size: 16px;">[Your next project goes here]</span>
+</div>
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 32px 0 48px; border-top: 1px solid #DCD5C7; font-size: 14px; color: #6E6A61;">
+<span>© 2026 Michał Wesoły</span>
+<span style="display: flex; flex-wrap: wrap; gap: 24px;">
+<a href="#">michal@wesoly.dev</a>
+<a href="#" style="color: #6E6A61;">GitHub</a>
+<a href="#" style="color: #6E6A61;">LinkedIn</a>
+<a href="#" style="color: #6E6A61;">RSS</a>
+</span>
+</footer>
+
+</div>
+</div>
+</body>
+</html>
