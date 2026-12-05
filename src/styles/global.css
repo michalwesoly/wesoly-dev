@@ -165,126 +165,294 @@
     border-color: var(--color-line-strong);
   }
 
-  /* Blog post body rendered from Markdown. */
-  .prose {
+  /* ---------- Post and project body, rendered from MDX ----------
+     Text sits in a 720px column; figures (.wd-figure) break out to 900px. */
+  .wd-prose {
     font-size: 18px;
     line-height: 1.7;
+    counter-reset: wd-h2;
   }
 
-  .prose > * {
-    margin: 0 0 24px;
+  .wd-prose > * {
+    max-width: 720px;
+    margin: 0 auto 24px;
   }
 
-  .prose h2 {
-    margin: 48px 0 16px;
-    font-family: var(--font-serif);
+  .wd-prose > .wd-figure {
+    max-width: 900px;
+    margin-bottom: 40px;
+  }
+
+  /* Lede: the first paragraph of a post. */
+  .wd-prose.wd-has-lede > p:first-child {
+    margin-bottom: 28px;
+    font-family: var(--wd-font-serif);
+    font-size: 23px;
+    line-height: 1.55;
+    color: var(--wd-text-2);
+  }
+
+  /* h2s are numbered automatically: 01, 02… (posts) or § 01, § 02… (projects). */
+  .wd-prose h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 56px;
+    margin-bottom: 16px;
+    font-family: var(--wd-font-serif);
     font-weight: 500;
-    font-size: 30px;
+    font-size: clamp(25px, 22px + 0.8vw, 30px);
     line-height: 1.25;
     letter-spacing: -0.01em;
+    scroll-margin-top: 16px;
   }
 
-  .prose h3 {
-    margin: 36px 0 12px;
-    font-family: var(--font-serif);
+  .wd-prose h2::before {
+    counter-increment: wd-h2;
+    content: counter(wd-h2, decimal-leading-zero);
+    flex: none;
+    font-family: var(--wd-font-mono);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--wd-accent);
+  }
+
+  .wd-prose.wd-sections h2::before {
+    content: "§ " counter(wd-h2, decimal-leading-zero);
+  }
+
+  .wd-prose h3 {
+    margin-top: 36px;
+    margin-bottom: 12px;
+    font-family: var(--wd-font-serif);
     font-weight: 500;
     font-size: 23px;
     line-height: 1.3;
   }
 
-  .prose a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-  }
-
-  .prose ul,
-  .prose ol {
+  .wd-prose ul,
+  .wd-prose ol {
     padding-left: 1.4em;
   }
 
-  .prose ul {
+  .wd-prose ul {
     list-style: disc;
   }
 
-  .prose ol {
+  .wd-prose ol {
     list-style: decimal;
   }
 
-  .prose li {
+  .wd-prose li {
     margin: 6px 0;
   }
 
-  .prose li::marker {
-    color: var(--color-muted);
+  .wd-prose li::marker {
+    color: var(--wd-text-faint);
   }
 
-  .prose strong {
+  .wd-prose strong {
     font-weight: 600;
   }
 
-  .prose :not(pre) > code {
-    font-family: var(--font-mono);
+  .wd-prose :not(pre) > code {
+    font-family: var(--wd-font-mono);
     font-size: 15px;
-    background: var(--color-surface);
+    background: var(--wd-surface);
     padding: 2px 6px;
     border-radius: 4px;
   }
 
-  .prose pre {
-    margin: 0 0 32px;
-    padding: 20px 24px;
-    background: var(--wd-code-bg);
-    color: var(--wd-code-text);
-    border: 1px solid var(--wd-code-bg);
-    border-radius: 8px;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-x: auto;
-  }
-
-  .prose blockquote {
-    margin: 0 0 32px;
-    padding: 4px 0 4px 24px;
-    border-left: 2px solid var(--color-accent);
-    font-family: var(--font-serif);
-    font-size: 21px;
+  /* Pull quote. */
+  .wd-prose > blockquote {
+    margin-top: 48px;
+    margin-bottom: 48px;
+    padding: 24px 0;
+    border-top: 1px solid var(--wd-line);
+    border-bottom: 1px solid var(--wd-line);
+    font-family: var(--wd-font-serif);
+    font-size: clamp(22px, 19px + 0.8vw, 26px);
+    line-height: 1.45;
     font-style: italic;
-    color: var(--color-ink-soft);
+    color: var(--wd-text);
   }
 
-  .prose blockquote p {
+  .wd-prose blockquote p {
     margin: 0;
   }
 
-  .prose img {
+  .wd-prose img {
     border-radius: 8px;
-    border: 1px solid var(--color-line);
+    border: 1px solid var(--wd-line);
   }
 
-  .prose hr {
+  .wd-prose hr {
     border: 0;
-    border-top: 1px solid var(--color-line);
-    margin: 48px 0;
+    border-top: 1px solid var(--wd-line);
+    margin-top: 48px;
+    margin-bottom: 48px;
   }
 
-  .prose table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 16px;
-    display: block;
+  /* Tables scroll inside their own box on narrow screens (see Table.astro). */
+  .wd-table {
     overflow-x: auto;
   }
 
-  .prose th,
-  .prose td {
-    text-align: left;
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--color-line);
+  .wd-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.5;
   }
 
-  .prose th {
-    font-weight: 600;
+  .wd-table thead tr {
+    border-bottom: 1px solid var(--wd-text);
   }
+
+  .wd-table th {
+    padding: 10px 16px 10px 0;
+    text-align: left;
+    font-family: var(--wd-font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--wd-text-faint);
+  }
+
+  .wd-table tbody tr {
+    border-bottom: 1px solid var(--wd-line);
+  }
+
+  .wd-table td {
+    padding: 12px 16px 12px 0;
+    vertical-align: top;
+    color: var(--wd-text-2);
+  }
+
+  .wd-table td:first-child {
+    font-family: var(--wd-font-mono);
+    font-size: 13px;
+    white-space: nowrap;
+    color: var(--wd-text);
+  }
+
+  /* ---------- Callouts: "> [!NOTE]" and "> [!WARNING]" (and <Callout>) ---------- */
+  .callout {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 32px;
+    padding: 18px 22px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .callout-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--wd-font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .callout-body > * {
+    margin: 0;
+  }
+
+  .callout-body > * + * {
+    margin-top: 8px;
+  }
+
+  .wd-prose .callout code {
+    background: none;
+    padding: 0;
+    font-size: 14px;
+  }
+
+  .callout-note {
+    background: var(--wd-accent-tint);
+    border-color: var(--wd-accent-line);
+  }
+
+  .callout-note .callout-label {
+    color: var(--wd-accent);
+  }
+
+  .callout-warning {
+    background: var(--wd-signal-tint);
+    border-color: var(--wd-signal-line);
+  }
+
+  .callout-warning .callout-label {
+    color: var(--wd-signal);
+  }
+}
+
+/* ---------- Code blocks (Expressive Code, see src/lib/expressive-code.mjs) ----------
+   Outside @layer on purpose: Expressive Code's own stylesheet is unlayered and loads
+   later, so these rules start with "html" to win. */
+html .wd-prose > .expressive-code {
+  margin-bottom: 32px;
+}
+
+html .expressive-code .ec-key,
+html .expressive-code .ec-line ins {
+  color: var(--wd-code-key);
+}
+
+html .expressive-code .ec-comment {
+  color: var(--wd-code-comment);
+}
+
+html .expressive-code .ec-line mark {
+  color: var(--wd-code-mark);
+}
+
+/* Marked text sits inline, without the spacing Expressive Code adds for boxed markers. */
+html .expressive-code .ec-line mark,
+html .expressive-code .ec-line ins {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+/* Title bar: file name left, language right, as in the mockups. */
+html .expressive-code .frame.has-title:not(.is-terminal) .header {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  background: var(--wd-code-bg);
+  border-bottom: 1px solid #3a3733;
+}
+
+html .expressive-code .frame.has-title:not(.is-terminal) .header::before,
+html .expressive-code .frame.has-title:not(.is-terminal) .title::after {
+  display: none;
+}
+
+html .expressive-code .frame.has-title:not(.is-terminal) .title {
+  margin: 0;
+  padding: 10px 0;
+  background: none;
+  color: var(--wd-code-header);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html .expressive-code .ec-lang {
+  font-family: var(--wd-font-mono);
+  font-size: 12px;
+  color: var(--wd-code-header);
+}
+
+/* Expressive Code draws its icons from data: URLs, which the CSP's img-src 'self' blocks.
+   The same icons are served as files from public/icons/ instead. */
+html .expressive-code {
+  --ec-frm-copyIcon: url("/icons/ec-copy.svg");
+  --ec-frm-trmIcon: url("/icons/ec-terminal.svg");
 }

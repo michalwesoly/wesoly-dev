@@ -17,9 +17,20 @@ A personal domain is a small attack surface of its own. This is how I set mine u
 
 [Explain SPF, DKIM and DMARC in one paragraph each, and why the policy starts at `p=none` before moving to reject.]
 
-{/* FIG. 01, the "what a receiving server checks" step row, is added with the Flow component in milestone 4. */}
+<Figure num="01" caption="What a receiving server checks before it trusts mail from wesoly.dev" refs="RFC 7208 · 6376 · 7489">
+  <Flow
+    label="Mail authentication steps"
+    steps={[
+      { title: "Message arrives", sub: "From: michal@wesoly.dev" },
+      { label: "SPF", title: "Sender IP allowed?", sub: "checked against the TXT record" },
+      { label: "DKIM", title: "Signature valid?", sub: "public key in DNS" },
+      { label: "DMARC", title: "Aligned with From:?", sub: "one pass must match the domain", kind: "observe" },
+      { label: "POLICY", title: "p=none", sub: "report only, still delivered", kind: "signal" },
+    ]}
+  />
+</Figure>
 
-```txt title="DNS · wesoly.dev"
+```txt title="DNS · wesoly.dev" mark="p=none" ins=/[\w.]+(?=\s+TXT)/
 _dmarc.wesoly.dev  TXT  "v=DMARC1; p=none; rua=mailto:[reports@wesoly.dev]"
 wesoly.dev         TXT  "v=spf1 include:_spf.mx.cloudflare.net ~all"
 ```
