@@ -1,0 +1,29 @@
+// Cloudflare deploy settings for wesoly.dev.
+// The site is plain static files: Cloudflare serves the `dist` folder as-is,
+// with no Worker code and no bindings. public/_headers and public/_redirects
+// are copied into dist and applied by Cloudflare.
+{
+  "name": "wesoly-dev",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+
+  "assets": {
+    "directory": "./dist",
+    // Missing pages get the site's own 404 page.
+    "not_found_handling": "404-page",
+  },
+
+  // The live domains (same as the current Cloudflare setup).
+  "routes": [
+    { "pattern": "wesoly.dev", "custom_domain": true },
+    { "pattern": "www.wesoly.dev", "custom_domain": true },
+  ],
+  "workers_dev": true,
+
+  // Needed by `wrangler preview`, which builds a preview URL for each branch.
+  "previews": {},
+
+  "observability": {
+    "enabled": true,
+  },
+}

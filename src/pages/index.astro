@@ -10,33 +10,52 @@ import { SITE } from "../config";
 const posts = (await getPosts()).slice(0, 3);
 const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 2);
 
-const btn =
-  "inline-flex min-h-11 items-center rounded-md px-[22px] text-[15px] font-medium hover:no-underline";
+const focus = [
+  {
+    term: "Incident response",
+    text: "Triage, investigation and containment, from first alert to lessons learned.",
+  },
+  {
+    term: "Detection & hunting",
+    text: "Threat hunting and IOC/TTP analysis mapped to MITRE ATT&CK.",
+  },
+  {
+    term: "AI security",
+    text: "How LLMs and agents get attacked, and what responders need to see when they do.",
+  },
+];
+
+// Add new certifications here as they are earned.
+const certifications = [{ name: "CompTIA Security+", detail: "Certified · 2025" }];
+
+const tools = [
+  "Splunk · SPL",
+  "Google SecOps · YARA-L",
+  "CrowdStrike Falcon · CQL",
+  "Microsoft Defender XDR · KQL",
+  "Microsoft Entra ID",
+  "Torq · SOAR",
+  "Wiz",
+  "Proofpoint",
+  "Python",
+  "Go (learning)",
+];
+
+const rowLabel = "label shrink-0 basis-[140px] text-[13px] text-muted";
 ---
 
 <BaseLayout>
-  <section class="max-w-[820px] pt-20 pb-20 sm:pt-28 sm:pb-24">
+  <section class="max-w-[820px] pt-20 pb-16">
     <p class="eyebrow mb-6">Security engineer · {SITE.location}</p>
     <h1
-      class="mb-7 font-serif text-[40px] leading-[1.1] font-medium tracking-[-0.02em] sm:text-[56px]"
+      class="mb-6 font-serif text-[40px] leading-[1.1] font-medium tracking-[-0.02em] sm:text-[50px]"
     >
       Incident response, detection, and the security of AI systems.
     </h1>
-    <p class="mb-10 max-w-[640px] text-[19px] text-ink-soft">
-      I'm Michał. I work in incident response: investigating intrusions, hunting across EDR and SIEM
-      data, and turning lessons into detections. Here I write about what changes when the systems we
-      defend are built on AI.
+    <p class="max-w-[640px] text-[19px] text-ink-soft">
+      I'm Michał, an incident responder. I write about what changes when the systems we defend are
+      built on AI. <a href="#background">More about me</a>
     </p>
-    <div class="flex flex-wrap items-center gap-4">
-      <a href="/blog" class:list={[btn, "bg-ink text-bg hover:bg-ink-soft hover:text-bg"]}
-        >Read the blog</a
-      >
-      <a
-        href="/projects"
-        class:list={[btn, "border border-line-strong text-ink hover:border-ink hover:text-ink"]}
-        >See projects</a
-      >
-    </div>
   </section>
 
   <section class="border-t border-line py-16">
@@ -60,7 +79,7 @@ const btn =
     }
   </section>
 
-  <section class="border-t border-line pt-16 pb-24">
+  <section class="border-t border-line py-16">
     <SectionHeader title="Selected projects" linkHref="/projects" linkLabel="All projects" />
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
       {featured.map((project) => <ProjectCard project={project} fallbackHref="/projects" />)}
@@ -69,6 +88,53 @@ const btn =
           <EmptyNote label="Next">More projects from incident response and AI security are on the way.</EmptyNote>
         )
       }
+    </div>
+  </section>
+
+  <section id="background" class="scroll-mt-8 border-t border-line pt-16 pb-24">
+    <SectionHeader title="Background" linkHref="/contact" linkLabel="Get in touch" />
+    <div class="flex flex-wrap gap-x-16 gap-y-8">
+      <div class="flex min-w-0 flex-[999_1_460px] flex-col gap-4">
+        <p class="font-serif text-[22px] leading-normal">
+          I'm a security engineer based in Poznań, working in incident response.
+        </p>
+        <p class="text-ink-soft">
+          I started in data analytics and data engineering, which is still how I approach security:
+          as a data problem. Today I investigate incidents, hunt across EDR and SIEM telemetry, and
+          work with red teams on purple-team exercises to turn findings into detections.
+        </p>
+      </div>
+      <dl class="flex min-w-0 flex-[1_1_280px] flex-col gap-5">
+        {
+          focus.map(({ term, text }) => (
+            <div class="flex flex-col gap-1">
+              <dt class="label text-accent">{term}</dt>
+              <dd class="text-[15px] text-ink-soft">{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-start gap-x-12 gap-y-4 border-t border-line pt-6">
+      <h3 class:list={[rowLabel, "pt-3.5"]}>Certifications</h3>
+      <ul class="flex min-w-0 flex-[1_1_400px] flex-wrap gap-3">
+        {
+          certifications.map(({ name, detail }) => (
+            <li class="flex flex-col gap-0.5 rounded-md border border-line bg-surface px-[18px] py-3">
+              <span class="font-serif text-[19px] font-medium">{name}</span>
+              <span class="label text-muted">{detail}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-start gap-x-12 gap-y-4 border-t border-line pt-6">
+      <h3 class:list={[rowLabel, "pt-2"]}>Tools I use</h3>
+      <ul class="flex min-w-0 flex-[1_1_400px] flex-wrap gap-2.5 font-mono text-[13px]">
+        {tools.map((tool) => <li class="rounded-full border border-line-strong px-3.5 py-1.5">{tool}</li>)}
+      </ul>
     </div>
   </section>
 </BaseLayout>

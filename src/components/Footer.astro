@@ -14,7 +14,7 @@ const links = [
 >
   <span>&copy; {year} {SITE.name}</span>
   <span class="flex flex-wrap gap-x-6 gap-y-2">
-    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <a href={`mailto:${SITE.email}`} class="text-muted hover:text-accent-hover">{SITE.email}</a>
     {
       links.map(({ href, label }) => (
         <a href={href} class="text-muted hover:text-accent-hover">
