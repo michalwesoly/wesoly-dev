@@ -39,6 +39,18 @@
   --color-line-strong: #4a463f;
   --color-accent: #e3916b;
   --color-accent-hover: #f2b394;
+
+  /* Code blocks: a calm dark panel instead of a bright one. */
+  --code-bg: var(--color-surface);
+  --code-fg: var(--color-ink);
+  --code-border: var(--color-line);
+}
+
+/* Code blocks in light mode: dark panel on paper (unchanged design). */
+:root {
+  --code-bg: var(--color-ink);
+  --code-fg: var(--color-surface);
+  --code-border: var(--color-ink);
 }
 
 /* Smooth fade between themes. Added only while switching, so normal hovers stay instant. */
@@ -196,8 +208,9 @@
   .prose pre {
     margin: 0 0 32px;
     padding: 20px 24px;
-    background: var(--color-ink);
-    color: var(--color-surface);
+    background: var(--code-bg);
+    color: var(--code-fg);
+    border: 1px solid var(--code-border);
     border-radius: 8px;
     font-family: var(--font-mono);
     font-size: 14px;
