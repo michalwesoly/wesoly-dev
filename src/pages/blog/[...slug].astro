@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { post, newer, older } = Astro.props;
-const { title, description, pubDate, tags, draft } = post.data;
+const { title, description, date, tags, draft } = post.data;
 const { Content } = await render(post);
 ---
 
@@ -41,7 +41,7 @@ const { Content } = await render(post);
       {title}
     </h1>
     <p class="mb-10 font-mono text-[13px] text-muted">
-      {draft ? "Draft" : <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>}
+      {draft || !date ? "Draft" : <time datetime={date.toISOString()}>{formatDate(date)}</time>}
       · {readingTime(post.body)}
     </p>
     <p class="mb-6 font-serif text-[22px] leading-[1.55] text-ink-soft">{description}</p>

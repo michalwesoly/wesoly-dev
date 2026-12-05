@@ -1,0 +1,64 @@
+---
+id: PRJ-01
+title: "Incident response playbooks for LLM agents"
+repo: llm-ir-playbooks
+repoUrl: https://github.com/[username]/llm-ir-playbooks
+kind: PLAYBOOK SET
+status: in-progress
+version: v0.1 draft
+mappedTo: MITRE ATLAS · ATT&CK
+stack: [Markdown, YAML]
+licence: "[MIT]"
+updated: "2026-12"
+summary: "Playbooks for prompt injection, data leakage through tools and compromised plugins, each mapped to MITRE ATLAS and ATT&CK, with the telemetry a responder needs at every step."
+cardLabels: [Markdown, YAML, ATLAS]
+featured: true
+order: 1
+---
+
+## Overview
+
+Most IR playbooks assume the compromised thing is a host, an account or a mailbox. An AI agent is all three at once, and it takes instructions from content it reads.
+
+This project is a set of playbooks for incidents where an LLM or agent is the entry point or the tool of the attack. Each one follows the familiar phases, from detection to lessons learned, and names the logs a responder needs before the incident, not after.
+
+## Threat model
+
+The reference scenario: an attacker plants instructions in content the agent will read, and the agent carries them out with its own tools and permissions.
+
+{/* FIG. 01 (src/diagrams/fig-01.svg) is placed here inside <Figure> in milestone 5. */}
+
+## Playbooks
+
+| ID    | Scenario                                       | ATLAS         | ATT&CK | Severity |
+| ----- | ---------------------------------------------- | ------------- | ------ | -------- |
+| PB-01 | Indirect prompt injection via a retrieval tool | AML.T0051.001 | T1567  | HIGH     |
+| PB-02 | Sensitive data disclosed in model output       | AML.T0057     | —      | MEDIUM   |
+| PB-03 | Jailbreak of a customer-facing assistant       | AML.T0054     | —      | MEDIUM   |
+| PB-04 | Compromised plugin or MCP server               | [ATLAS ID]    | T1195  | HIGH     |
+
+## Playbook format
+
+Every playbook is one YAML file, so it can be linted, diffed and loaded into a SOAR platform. Technique IDs come first; prose comes second.
+
+```yaml title="playbooks/pb-01.yaml"
+id: PB-01
+name: Indirect prompt injection via a retrieval tool
+atlas: [AML.T0051.001]
+attack: [T1567]   # Exfiltration Over Web Service
+severity: high
+detect:
+  - source: D3   # tool-call log
+    signal: outbound call to a domain first seen in D1
+contain:
+  - Disable the agent's action tools
+  - Revoke the agent's tokens and sessions
+```
+
+Detection points refer back to the telemetry in FIG. 01, so a gap in logging shows up as a gap in the playbook.
+
+## Roadmap
+
+- **v0.1:** First four playbooks, PB-01 to PB-04 (in progress)
+- **v0.2:** Detection queries for each playbook in KQL and SPL (planned)
+- **v0.3:** Tabletop exercise pack built from the playbooks (planned)

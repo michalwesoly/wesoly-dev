@@ -2,12 +2,13 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import mdx from "@astrojs/mdx";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://wesoly.dev",
   output: "static",
-  integrations: [sitemap()],
+  integrations: [sitemap(), mdx()],
   build: {
     // Always ship CSS as separate files so the CSP can stay strict (no inline styles).
     inlineStylesheets: "never",
