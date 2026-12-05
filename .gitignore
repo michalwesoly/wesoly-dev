@@ -2,6 +2,8 @@
 dist/
 # generated types
 .astro/
+# Wrangler local cache and state
+.wrangler/
 
 # dependencies
 node_modules/
@@ -21,6 +23,11 @@ pnpm-debug.log*
 *.p12
 *.pfx
 secrets/
+# Wrangler local secrets (like .env)
+.dev.vars
+.dev.vars.*
+# may hold an npm access token
+.npmrc
 
 # local Claude Code settings
 .claude/settings.local.json
