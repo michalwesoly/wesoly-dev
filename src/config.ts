@@ -17,10 +17,11 @@ export const SITE = {
   },
 };
 
+// Main menu. "num" is the small mono number shown before each label.
 export const NAV = [
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
+  { num: "01", href: "/blog/", label: "Writing" },
+  { num: "02", href: "/projects/", label: "Projects" },
+  { num: "03", href: "/contact/", label: "Contact" },
 ];
 
 /** Strip "https://" and "www." for display, e.g. "github.com/name". */
