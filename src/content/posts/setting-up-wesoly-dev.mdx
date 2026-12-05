@@ -1,0 +1,51 @@
+---
+id: LOG-001
+title: "Setting up wesoly.dev: email, DMARC and security headers on a $0 stack"
+description: "Cloudflare, Astro and a few DNS records, and what the DMARC reports showed in week one."
+date: 2026-12-15
+# Still placeholder text below. Set to false once the post is written.
+draft: true
+tags: [email security, dns, hardening]
+related: PRJ-03
+---
+
+A personal domain is a small attack surface of its own. This is how I set mine up, and the checks I would expect from any domain I investigate.
+
+[Post body. Introduce the goal: an address and a website that do not depend on a single provider account, with the same baseline controls you would expect in a company environment.]
+
+## Mail authentication first
+
+[Explain SPF, DKIM and DMARC in one paragraph each, and why the policy starts at `p=none` before moving to reject.]
+
+<Figure num="01" caption="What a receiving server checks before it trusts mail from wesoly.dev" refs="RFC 7208 · 6376 · 7489">
+  <Flow
+    label="Mail authentication steps"
+    steps={[
+      { title: "Message arrives", sub: "From: michal@wesoly.dev" },
+      { label: "SPF", title: "Sender IP allowed?", sub: "checked against the TXT record" },
+      { label: "DKIM", title: "Signature valid?", sub: "public key in DNS" },
+      { label: "DMARC", title: "Aligned with From:?", sub: "one pass must match the domain", kind: "observe" },
+      { label: "POLICY", title: "p=none", sub: "report only, still delivered", kind: "signal" },
+    ]}
+  />
+</Figure>
+
+```txt title="DNS · wesoly.dev" mark="p=none" ins=/[\w.]+(?=\s+TXT)/
+_dmarc.wesoly.dev  TXT  "v=DMARC1; p=none; rua=mailto:[reports@wesoly.dev]"
+wesoly.dev         TXT  "v=spf1 include:_spf.mx.cloudflare.net ~all"
+```
+
+> [!WARNING]
+> `p=none` only collects reports. Spoofed mail from your domain is still delivered until the policy moves to `quarantine` or `reject`.
+
+> [A pull quote or key takeaway from the post.]
+
+## Headers that earn an A+
+
+[Walk through the _headers file: CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy, and what each one blocks.]
+
+| Header                    | Blocks                                  |
+| ------------------------- | --------------------------------------- |
+| Content-Security-Policy   | [Injected scripts and third-party loads] |
+| Strict-Transport-Security | [Downgrade to plain HTTP]               |
+| X-Content-Type-Options    | [MIME sniffing]                         |

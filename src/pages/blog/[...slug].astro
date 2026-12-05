@@ -1,63 +1,132 @@
 ---
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getPosts, formatDate, readingTime, type Post } from "../../lib/content";
+import { mdxComponents } from "../../components/mdx";
+import {
+  getPosts,
+  getProjectById,
+  formatDate,
+  readingMinutes,
+  type Post,
+} from "../../lib/content";
 
 export async function getStaticPaths() {
-  const posts = await getPosts(); // newest first
+  // Previous/next follow the LOG number: LOG-001 -> LOG-002 -> …
+  const posts = (await getPosts()).sort((a, b) => a.data.id.localeCompare(b.data.id));
   return posts.map((post, i) => ({
     params: { slug: post.id },
-    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+    props: { post, previous: posts[i - 1], next: posts[i + 1] },
   }));
 }
 
 interface Props {
   post: Post;
-  newer?: Post;
-  older?: Post;
+  previous?: Post;
+  next?: Post;
 }
 
-const { post, newer, older } = Astro.props;
-const { title, description, pubDate, tags, draft } = post.data;
+const { post, previous, next } = Astro.props;
+const { id, title, description, date, tags, draft, related } = post.data;
 const { Content } = await render(post);
+const relatedProject = await getProjectById(related);
+
+const metaLabel = "text-[11px] tracking-[0.08em] text-fg-faint";
 ---
 
-<BaseLayout title={title} description={description} type="article">
-  <article class="mx-auto max-w-[680px] pt-16 pb-24 sm:pt-[88px]">
-    <a href="/blog" class="font-mono text-[13px] text-muted">&larr; All posts</a>
-    {
-      tags.length > 0 && (
-        <p class="mt-8 mb-4 font-mono text-[13px] tracking-[0.06em] text-accent uppercase">
-          {tags.join(" · ")}
-        </p>
-      )
-    }
-    <h1
-      class:list={[
-        "mb-5 font-serif text-[34px] leading-[1.15] font-medium tracking-[-0.02em] sm:text-[46px]",
-        tags.length === 0 && "mt-8",
-      ]}
-    >
-      {title}
-    </h1>
-    <p class="mb-10 font-mono text-[13px] text-muted">
-      {draft ? "Draft" : <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>}
-      · {readingTime(post.body)}
-    </p>
-    <p class="mb-6 font-serif text-[22px] leading-[1.55] text-ink-soft">{description}</p>
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  publishedTime={draft ? undefined : date}
+>
+  <article class="pt-12 pb-24 sm:pt-[72px]">
+    <header class="mx-auto max-w-[720px]">
+      <a href="/blog/" class="inline-flex min-h-11 items-center font-mono text-[13px] text-fg-muted"
+        >&larr; All posts</a
+      >
+      <p class="mt-7 mb-4 font-mono text-[13px] tracking-[0.08em] text-accent">
+        {id} · FIELD NOTE
+      </p>
+      <h1
+        class="mb-8 font-serif text-[clamp(34px,26px+2vw,48px)] leading-[1.12] font-medium tracking-[-0.02em]"
+      >
+        {title}
+      </h1>
+      <dl
+        class="mb-12 grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-x-6 gap-y-4 border-t border-b border-t-fg border-b-line py-4 font-mono text-[13px] leading-normal"
+      >
+        <div>
+          <dt class={metaLabel}>PUBLISHED</dt>
+          <dd class="mt-1">
+            {
+              draft || !date ? (
+                "DRAFT"
+              ) : (
+                <time datetime={date.toISOString()}>{formatDate(date)}</time>
+              )
+            }
+          </dd>
+        </div>
+        <div>
+          <dt class={metaLabel}>READ</dt>
+          <dd class="mt-1">{readingMinutes(post.body)} min</dd>
+        </div>
+        {
+          tags.length > 0 && (
+            <div>
+              <dt class={metaLabel}>TAGS</dt>
+              <dd class="mt-1">{tags.join(" · ")}</dd>
+            </div>
+          )
+        }
+        {
+          relatedProject && (
+            <div>
+              <dt class={metaLabel}>RELATED</dt>
+              <dd class="mt-1">
+                <a href={`/projects/${relatedProject.id}/`}>{relatedProject.data.id}</a>
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+    </header>
 
-    <div class="prose">
-      <Content />
+    <!-- The first paragraph is shown as the lede. h2s are numbered by CSS. -->
+    <div class="wd-prose wd-has-lede">
+      <Content components={mdxComponents} />
     </div>
 
     {
-      (older || newer) && (
+      (previous || next) && (
         <nav
           aria-label="More posts"
-          class="mt-16 flex flex-wrap justify-between gap-4 border-t border-line pt-8 text-[15px]"
+          class="mx-auto mt-[72px] flex max-w-[720px] flex-wrap justify-between gap-4 border-t border-line pt-6 leading-normal"
         >
-          {older ? <a href={`/blog/${older.id}/`}>&larr; {older.data.title}</a> : <span />}
-          {newer && <a href={`/blog/${newer.id}/`}>{newer.data.title} &rarr;</a>}
+          {previous ? (
+            <a
+              href={`/blog/${previous.id}/`}
+              class="flex flex-col gap-1 text-fg hover:text-accent-hover hover:no-underline"
+            >
+              <span class="font-mono text-xs text-fg-faint">
+                &larr; PREVIOUS
+              </span>
+              <span class="font-serif text-[19px]">{previous.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <a
+              href={`/blog/${next.id}/`}
+              class="ml-auto flex flex-col gap-1 text-right text-fg hover:text-accent-hover hover:no-underline"
+            >
+              <span class="font-mono text-xs text-fg-faint">
+                NEXT · <span class="text-accent">{next.data.id}</span> &rarr;
+              </span>
+              <span class="font-serif text-[19px]">{next.data.title}</span>
+            </a>
+          )}
         </nav>
       )
     }

@@ -1,0 +1,27 @@
+---
+// Version list with a status per row, e.g.
+// <Roadmap items={[{ version: "v0.1", text: "First four playbooks", status: "in-progress" }]} />
+import StatusDot from "../StatusDot.astro";
+
+interface Props {
+  items: { version: string; text: string; status: "in-progress" | "planned" | "live" }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="wd-roadmap m-0 list-none border-t border-fg p-0">
+  {
+    items.map(({ version, text, status }) => (
+      <li class="grid grid-cols-[72px_minmax(0,1fr)] items-baseline gap-x-6 gap-y-2 border-b border-line py-[18px] sm:grid-cols-[96px_minmax(0,1fr)_140px]">
+        <span class:list={["font-mono text-[13px]", status === "planned" ? "text-fg-faint" : "text-accent"]}>
+          {version}
+        </span>
+        <span>{text}</span>
+        <span class="col-start-2 font-mono text-xs tracking-[0.06em] sm:col-start-auto">
+          <StatusDot status={status} />
+        </span>
+      </li>
+    ))
+  }
+</ol>

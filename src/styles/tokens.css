@@ -1,0 +1,65 @@
+/* Design tokens for the "Field Notes" design (docs/design/HANDOFF.md, section 1).
+   Every custom property uses the --wd- prefix so it never collides with other
+   stylesheets (diagrams use these names too, see DIAGRAMS.md).
+   Light values on :root, dark values under [data-theme="dark"].
+   public/theme.js sets data-theme on <html> before the page paints. */
+
+:root {
+  color-scheme: light;
+
+  --wd-bg: #f6f3ec;
+  --wd-surface: #ede8dd;
+  --wd-line: #dcd5c7;
+  --wd-line-strong: #c9c0ae;
+  --wd-text: #1e1d1a;
+  --wd-text-2: #3a3833;
+  --wd-text-muted: #5a564e;
+  --wd-text-faint: #6b675e; /* #6E6A61 in the mockup; darkened to pass 4.5:1 on surface */
+  --wd-accent: #1d6b66;
+  --wd-accent-hover: #14504c;
+  --wd-accent-tint: #e1edea;
+  --wd-accent-line: #a9cfc9;
+  --wd-selection: #cfe6e2;
+  /* Red: only attacker-controlled input, attack paths, impact, HIGH severity and warnings. */
+  --wd-signal: #b3261e;
+  --wd-signal-tint: #f8e4e0;
+  --wd-signal-line: #e2b2a9;
+  --wd-code-bg: #1e1d1a;
+
+  /* Code blocks stay dark in both themes. */
+  --wd-code-text: #ece7dc;
+  --wd-code-comment: #958f83;
+  --wd-code-key: #6cc2b8;
+  --wd-code-mark: #f08a7c;
+  --wd-code-header: #ada79b;
+
+  --wd-font-serif: "Source Serif 4 Variable", "Source Serif 4 Fallback", Georgia, serif;
+  --wd-font-sans: "Inter Variable", "Inter Fallback", system-ui, sans-serif;
+  --wd-font-mono: "JetBrains Mono Variable", "JetBrains Mono Fallback", ui-monospace, monospace;
+
+  /* Fluid headings: about 36px on a 390px phone, 52px at full width. */
+  --wd-fs-h1: clamp(36px, 27.7px + 2.12vw, 52px);
+  --wd-fs-h2: clamp(26px, 21.9px + 1.06vw, 34px);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --wd-bg: #151412;
+  --wd-surface: #1e1c19;
+  --wd-line: #2e2b27;
+  --wd-line-strong: #4a463f;
+  --wd-text: #ece7dc;
+  --wd-text-2: #cbc5b8;
+  --wd-text-muted: #ada79b;
+  --wd-text-faint: #958f83;
+  --wd-accent: #6cc2b8;
+  --wd-accent-hover: #9ad6ce;
+  --wd-accent-tint: #1a2c29;
+  --wd-accent-line: #2f5a55;
+  --wd-selection: #23504b;
+  --wd-signal: #f08a7c;
+  --wd-signal-tint: #33201c;
+  --wd-signal-line: #6b3a33;
+  --wd-code-bg: #0e0d0c;
+}

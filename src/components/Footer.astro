@@ -2,22 +2,23 @@
 import { SITE } from "../config";
 
 const year = new Date().getFullYear();
+// "↗" marks links that leave the site. Empty links in config.ts are hidden.
 const links = [
-  { href: SITE.github, label: "GitHub" },
-  { href: SITE.linkedin, label: "LinkedIn" },
+  { href: `mailto:${SITE.email}`, label: SITE.email },
+  { href: SITE.github, label: "GitHub ↗" },
+  { href: SITE.linkedin, label: "LinkedIn ↗" },
   { href: "/rss.xml", label: "RSS" },
-].filter((link) => link.href);
+].filter((link) => link.href && link.href !== "mailto:");
 ---
 
 <footer
-  class="flex flex-wrap justify-between gap-4 border-t border-line pt-8 pb-12 text-sm text-muted"
+  class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-7 pb-12 font-mono text-xs tracking-[0.04em] text-fg-faint"
 >
-  <span>&copy; {year} {SITE.name}</span>
-  <span class="flex flex-wrap gap-x-6 gap-y-2">
-    <a href={`mailto:${SITE.email}`} class="text-muted hover:text-accent-hover">{SITE.email}</a>
+  <span class="uppercase">&copy; {year} {SITE.name}</span>
+  <span class="flex flex-wrap gap-x-6">
     {
       links.map(({ href, label }) => (
-        <a href={href} class="text-muted hover:text-accent-hover">
+        <a href={href} class="inline-flex min-h-11 items-center text-fg-muted hover:text-accent-hover">
           {label}
         </a>
       ))

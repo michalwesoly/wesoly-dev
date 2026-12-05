@@ -6,56 +6,67 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 
+/* Fallback fonts tuned to the same width and height as the real ones, so text
+   does not jump when the real fonts finish loading. Measured in Chrome against
+   real page text; system fonts only, nothing is downloaded. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Arial MT"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 106.07%;
+  ascent-override: 91.35%;
+  descent-override: 22.72%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  src: local("Georgia");
+  size-adjust: 106.06%;
+  ascent-override: 97.68%;
+  descent-override: 31.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("Courier");
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 /* `dark:` classes follow the site's own theme switch, not only the system setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Design tokens. Tailwind turns these into classes like bg-bg, text-ink, border-line. */
-@theme {
-  --color-bg: #f6f3ec;
-  --color-surface: #ede8dd;
-  --color-ink: #1e1d1a;
-  --color-ink-soft: #3a3833;
-  --color-ink-faint: #5a564e;
-  --color-muted: #6e6a61;
-  --color-line: #dcd5c7;
-  --color-line-strong: #c9c0ae;
-  /* Teal accent. Only ~2.7:1 against body text, so links in running text are also underlined. */
-  --color-accent: #1d6b66;
-  --color-accent-hover: #14504c;
-  --color-selection: #cfe6e2;
+/* Colour, font and size values live in tokens.css (--wd-* variables, light and dark). */
+@import "./tokens.css";
+@import "./diagrams.css";
 
-  --font-serif: "Source Serif 4 Variable", Georgia, serif;
-  --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-}
+/* Tailwind class names for the tokens, e.g. bg-surface, text-fg-muted, border-line.
+   "inline" makes each class use the variable itself, so classes follow the theme switch. */
+@theme inline {
+  --color-bg: var(--wd-bg);
+  --color-surface: var(--wd-surface);
+  --color-line: var(--wd-line);
+  --color-line-strong: var(--wd-line-strong);
+  --color-fg: var(--wd-text);
+  --color-fg-2: var(--wd-text-2);
+  --color-fg-muted: var(--wd-text-muted);
+  --color-fg-faint: var(--wd-text-faint);
+  --color-accent: var(--wd-accent);
+  --color-accent-hover: var(--wd-accent-hover);
+  --color-accent-tint: var(--wd-accent-tint);
+  --color-accent-line: var(--wd-accent-line);
+  --color-selection: var(--wd-selection);
+  --color-signal: var(--wd-signal);
+  --color-signal-tint: var(--wd-signal-tint);
+  --color-signal-line: var(--wd-signal-line);
+  --color-code-bg: var(--wd-code-bg);
 
-/* Dark mode: same token names, night values (from the -dark mock-ups).
-   public/theme.js sets data-theme on <html> before the page paints. */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-bg: #151412;
-  --color-surface: #1e1c19;
-  --color-ink: #ece7dc;
-  --color-ink-soft: #cbc5b8;
-  --color-ink-faint: #ada79b;
-  --color-muted: #958f83;
-  --color-line: #2e2b27;
-  --color-line-strong: #4a463f;
-  --color-accent: #6cc2b8;
-  --color-accent-hover: #9ad6ce;
-  --color-selection: #23504b;
-
-  /* Code blocks: a calm dark panel instead of a bright one. */
-  --code-bg: var(--color-surface);
-  --code-fg: var(--color-ink);
-  --code-border: var(--color-line);
-}
-
-/* Code blocks in light mode: dark panel on paper (unchanged design). */
-:root {
-  --code-bg: var(--color-ink);
-  --code-fg: var(--color-surface);
-  --code-border: var(--color-ink);
+  --font-serif: var(--wd-font-serif);
+  --font-sans: var(--wd-font-sans);
+  --font-mono: var(--wd-font-mono);
 }
 
 /* Smooth fade between themes. Added only while switching, so normal hovers stay instant. */
@@ -82,15 +93,22 @@
 
 @layer base {
   html {
-    color-scheme: light;
-    background-color: var(--color-bg);
+    background-color: var(--wd-bg);
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Links to a spot on the same page (#writing, #background) glide there
+     instead of jumping. Skipped for visitors who ask for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    background-color: var(--color-bg);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
+    background-color: var(--wd-bg);
+    color: var(--wd-text);
+    font-family: var(--wd-font-sans);
     font-size: 17px;
     line-height: 1.65;
   }
@@ -114,8 +132,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 2px solid var(--wd-accent);
+    outline-offset: 3px;
     border-radius: 2px;
   }
 
@@ -125,153 +143,453 @@
 }
 
 @layer components {
-  /* Small uppercase mono labels (eyebrows, tags, status). */
-  .label {
+  /* Small uppercase mono label (used by EmptyNote). */
+  .wd-label {
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    color: var(--wd-text-faint);
   }
 
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-  }
-
-  /* Card links: keep the text colour, no underline on hover. */
-  .card-link,
-  .card-link:hover {
-    color: var(--color-ink);
-    text-decoration: none;
-  }
-
-  .card-link:hover {
-    border-color: var(--color-line-strong);
-  }
-
-  /* Blog post body rendered from Markdown. */
-  .prose {
-    font-size: 18px;
-    line-height: 1.7;
-  }
-
-  .prose > * {
-    margin: 0 0 24px;
-  }
-
-  .prose h2 {
-    margin: 48px 0 16px;
-    font-family: var(--font-serif);
+  /* Page title: serif, fluid size (about 36px on phones, 52px on desktop). */
+  .wd-h1 {
+    font-family: var(--wd-font-serif);
     font-weight: 500;
-    font-size: 30px;
-    line-height: 1.25;
+    font-size: var(--wd-fs-h1);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  /* Section title, normally preceded by a .wd-section-num ("§ 01"). */
+  .wd-h2 {
+    font-family: var(--wd-font-serif);
+    font-weight: 500;
+    font-size: var(--wd-fs-h2);
+    line-height: 1.2;
     letter-spacing: -0.01em;
   }
 
-  .prose h3 {
-    margin: 36px 0 12px;
-    font-family: var(--font-serif);
+  .wd-section-num {
+    font-family: var(--wd-font-mono);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--wd-accent);
+  }
+
+  /* ---------- Post and project body, rendered from MDX ----------
+     Text sits in a 720px column; figures (.wd-figure) break out to 900px. */
+  .wd-prose {
+    font-size: 18px;
+    line-height: 1.7;
+    counter-reset: wd-h2;
+  }
+
+  .wd-prose > * {
+    max-width: 720px;
+    margin: 0 auto 24px;
+  }
+
+  .wd-prose > .wd-figure {
+    max-width: 900px;
+    margin-bottom: 40px;
+  }
+
+  /* Lede: the first paragraph of a post. */
+  .wd-prose.wd-has-lede > p:first-child {
+    margin-bottom: 28px;
+    font-family: var(--wd-font-serif);
+    font-size: 23px;
+    line-height: 1.55;
+    color: var(--wd-text-2);
+  }
+
+  /* h2s are numbered automatically: 01, 02… (posts) or § 01, § 02… (projects). */
+  .wd-prose h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 56px;
+    margin-bottom: 16px;
+    font-family: var(--wd-font-serif);
+    font-weight: 500;
+    font-size: clamp(25px, 22px + 0.8vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    scroll-margin-top: 16px;
+  }
+
+  .wd-prose h2::before {
+    counter-increment: wd-h2;
+    content: counter(wd-h2, decimal-leading-zero);
+    flex: none;
+    font-family: var(--wd-font-mono);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--wd-accent);
+  }
+
+  .wd-prose.wd-sections h2::before {
+    content: "§ " counter(wd-h2, decimal-leading-zero);
+  }
+
+  .wd-prose h3 {
+    margin-top: 36px;
+    margin-bottom: 12px;
+    font-family: var(--wd-font-serif);
     font-weight: 500;
     font-size: 23px;
     line-height: 1.3;
   }
 
-  .prose a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-  }
-
-  .prose ul,
-  .prose ol {
+  .wd-prose ul,
+  .wd-prose ol {
     padding-left: 1.4em;
   }
 
-  .prose ul {
+  .wd-prose ul {
     list-style: disc;
   }
 
-  .prose ol {
+  .wd-prose ol {
     list-style: decimal;
   }
 
-  .prose li {
+  .wd-prose li {
     margin: 6px 0;
   }
 
-  .prose li::marker {
-    color: var(--color-muted);
+  .wd-prose li::marker {
+    color: var(--wd-text-faint);
   }
 
-  .prose strong {
+  .wd-prose strong {
     font-weight: 600;
   }
 
-  .prose :not(pre) > code {
-    font-family: var(--font-mono);
+  .wd-prose :not(pre) > code {
+    font-family: var(--wd-font-mono);
     font-size: 15px;
-    background: var(--color-surface);
+    background: var(--wd-surface);
     padding: 2px 6px;
     border-radius: 4px;
   }
 
-  .prose pre {
-    margin: 0 0 32px;
-    padding: 20px 24px;
-    background: var(--code-bg);
-    color: var(--code-fg);
-    border: 1px solid var(--code-border);
-    border-radius: 8px;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-x: auto;
-  }
-
-  .prose blockquote {
-    margin: 0 0 32px;
-    padding: 4px 0 4px 24px;
-    border-left: 2px solid var(--color-accent);
-    font-family: var(--font-serif);
-    font-size: 21px;
+  /* Pull quote. */
+  .wd-prose > blockquote {
+    margin-top: 48px;
+    margin-bottom: 48px;
+    padding: 24px 0;
+    border-top: 1px solid var(--wd-line);
+    border-bottom: 1px solid var(--wd-line);
+    font-family: var(--wd-font-serif);
+    font-size: clamp(22px, 19px + 0.8vw, 26px);
+    line-height: 1.45;
     font-style: italic;
-    color: var(--color-ink-soft);
+    color: var(--wd-text);
   }
 
-  .prose blockquote p {
+  .wd-prose blockquote p {
     margin: 0;
   }
 
-  .prose img {
+  .wd-prose img {
     border-radius: 8px;
-    border: 1px solid var(--color-line);
+    border: 1px solid var(--wd-line);
   }
 
-  .prose hr {
+  .wd-prose hr {
     border: 0;
-    border-top: 1px solid var(--color-line);
-    margin: 48px 0;
+    border-top: 1px solid var(--wd-line);
+    margin-top: 48px;
+    margin-bottom: 48px;
   }
 
-  .prose table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 16px;
-    display: block;
+  /* Tables scroll inside their own box on narrow screens (see Table.astro). */
+  .wd-table {
     overflow-x: auto;
   }
 
-  .prose th,
-  .prose td {
-    text-align: left;
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--color-line);
+  .wd-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.5;
   }
 
-  .prose th {
-    font-weight: 600;
+  .wd-table thead tr {
+    border-bottom: 1px solid var(--wd-text);
   }
+
+  .wd-table th {
+    padding: 10px 16px 10px 0;
+    text-align: left;
+    font-family: var(--wd-font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--wd-text-faint);
+  }
+
+  .wd-table tbody tr {
+    border-bottom: 1px solid var(--wd-line);
+  }
+
+  .wd-table td {
+    padding: 12px 16px 12px 0;
+    vertical-align: top;
+    color: var(--wd-text-2);
+  }
+
+  .wd-table td:first-child {
+    font-family: var(--wd-font-mono);
+    font-size: 13px;
+    white-space: nowrap;
+    color: var(--wd-text);
+  }
+
+  /* ---------- Callouts: "> [!NOTE]" and "> [!WARNING]" (and <Callout>) ---------- */
+  .callout {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 32px;
+    padding: 18px 22px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .callout-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--wd-font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .callout-body > * {
+    margin: 0;
+  }
+
+  .callout-body > * + * {
+    margin-top: 8px;
+  }
+
+  .wd-prose .callout code {
+    background: none;
+    padding: 0;
+    font-size: 14px;
+  }
+
+  .callout-note {
+    background: var(--wd-accent-tint);
+    border-color: var(--wd-accent-line);
+  }
+
+  .callout-note .callout-label {
+    color: var(--wd-accent);
+  }
+
+  .callout-warning {
+    background: var(--wd-signal-tint);
+    border-color: var(--wd-signal-line);
+  }
+
+  .callout-warning .callout-label {
+    color: var(--wd-signal);
+  }
+
+  /* `code` inside a table cell: mono text without the grey box (IDs like AML.T0051.001). */
+  .wd-prose .wd-table td code {
+    background: none;
+    padding: 0;
+    font-size: 13px;
+  }
+
+  /* Tables with four or more columns keep their width and scroll on phones. */
+  .wd-table table:has(th:nth-child(4)) {
+    min-width: 720px;
+  }
+
+  /* ---------- Project page body: full-width sections instead of a reading column ---------- */
+  .wd-prose.wd-project > * {
+    max-width: none;
+    margin: 0 0 20px;
+  }
+
+  .wd-prose.wd-project > p,
+  .wd-prose.wd-project > ul,
+  .wd-prose.wd-project > ol,
+  .wd-prose.wd-project > blockquote {
+    max-width: 680px;
+  }
+
+  .wd-prose.wd-project {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .wd-prose.wd-project > p {
+    color: var(--wd-text-2);
+  }
+
+  .wd-prose.wd-project > h2 {
+    gap: 16px;
+    margin: 0 0 24px;
+  }
+
+  /* Every section after the first starts with a rule, as in the mockup. */
+  .wd-prose.wd-project > h2 ~ h2 {
+    clear: both;
+    margin-top: 72px;
+    padding-top: 72px;
+    border-top: 1px solid var(--wd-line);
+  }
+
+  /* The first paragraph of the first section is a serif lede. */
+  .wd-prose.wd-project > h2:first-of-type + p {
+    font-family: var(--wd-font-serif);
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--wd-text);
+  }
+
+  .wd-prose.wd-project > .wd-figure,
+  .wd-prose.wd-project > .wd-columns {
+    margin-bottom: 24px;
+  }
+
+  .wd-prose.wd-project > .wd-roadmap {
+    margin-bottom: 48px;
+  }
+
+  /* Contents list: beside the first section on wide screens, above it on phones. */
+  .wd-prose.wd-project > .wd-contents {
+    margin-bottom: 40px;
+  }
+
+  @media (min-width: 900px) {
+    .wd-prose.wd-project > .wd-contents {
+      float: left;
+      width: 200px;
+      margin: 0 72px 32px 0;
+    }
+
+    /* Keep first-section blocks next to the contents list instead of wrapping under it. */
+    .wd-prose.wd-project > :not(.wd-contents, h2 ~ h2, h2 ~ h2 ~ *) {
+      display: flow-root;
+    }
+
+    .wd-prose.wd-project > h2:first-of-type {
+      display: flex;
+    }
+  }
+
+
+  .wd-prose.wd-project > .wd-contents li {
+    margin: 0;
+  }
+
+  /* <Columns>: first element left, the rest right; stacked on phones. */
+  .wd-columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px 56px;
+  }
+
+  .wd-columns > :first-child {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  .wd-columns > :not(:first-child) {
+    flex: 999 1 520px;
+    min-width: 0;
+  }
+
+  .wd-columns > :first-child > * {
+    margin: 0 0 16px;
+    color: var(--wd-text-2);
+  }
+}
+
+/* ---------- Code blocks (Expressive Code, see src/lib/expressive-code.mjs) ----------
+   Outside @layer on purpose: Expressive Code's own stylesheet is unlayered and loads
+   later, so these rules start with "html" to win. */
+html .wd-prose > .expressive-code {
+  margin-bottom: 32px;
+}
+
+html .expressive-code .ec-key,
+html .expressive-code .ec-line ins {
+  color: var(--wd-code-key);
+}
+
+html .expressive-code .ec-comment {
+  color: var(--wd-code-comment);
+}
+
+html .expressive-code .ec-line mark {
+  color: var(--wd-code-mark);
+}
+
+/* Marked text sits inline, without the spacing Expressive Code adds for boxed markers. */
+html .expressive-code .ec-line mark,
+html .expressive-code .ec-line ins {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+/* Title bar: file name left, language right, as in the mockups. */
+html .expressive-code .frame.has-title:not(.is-terminal) .header {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  background: var(--wd-code-bg);
+  border-bottom: 1px solid #3a3733;
+}
+
+html .expressive-code .frame.has-title:not(.is-terminal) .header::before,
+html .expressive-code .frame.has-title:not(.is-terminal) .title::after {
+  display: none;
+}
+
+html .expressive-code .frame.has-title:not(.is-terminal) .title {
+  margin: 0;
+  padding: 10px 0;
+  background: none;
+  color: var(--wd-code-header);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html .expressive-code .ec-lang {
+  font-family: var(--wd-font-mono);
+  font-size: 12px;
+  color: var(--wd-code-header);
+}
+
+/* Expressive Code draws its icons from data: URLs, which the CSP's img-src 'self' blocks.
+   The same icons are served as files from public/icons/ instead. */
+html .expressive-code {
+  --ec-frm-copyIcon: url("/icons/ec-copy.svg");
+  --ec-frm-trmIcon: url("/icons/ec-terminal.svg");
+}
+
+/* Copy button: 44px tap target (Expressive Code's default is 40px). */
+html .expressive-code .copy button {
+  width: 44px;
+  height: 44px;
+}
+
+html .expressive-code .copy button::after {
+  margin: 10px;
 }

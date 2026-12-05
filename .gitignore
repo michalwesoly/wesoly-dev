@@ -44,3 +44,6 @@ KICKOFF.md
 
 # private local files (never pushed)
 local/
+
+# old design files kept on disk only (never pushed)
+archive/

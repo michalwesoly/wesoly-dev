@@ -1,0 +1,64 @@
+---
+// A numbered row of steps, for use inside <Figure>.
+// kind: "normal" (default), "observe" (teal: logs, detections) or "signal" (red: attack, impact).
+// Wraps into a column on narrow screens.
+interface Step {
+  /** Number shown above the step; defaults to its position (01, 02…). */
+  n?: string;
+  /** Optional mono label after the number, e.g. "SPF". */
+  label?: string;
+  title: string;
+  sub?: string;
+  kind?: "normal" | "observe" | "signal";
+}
+
+interface Props {
+  steps: Step[];
+  /** What the steps are, for screen readers. */
+  label?: string;
+}
+
+const { steps, label = "Steps" } = Astro.props;
+
+const box = {
+  normal: "bg-bg border-line-strong",
+  observe: "bg-accent-tint border-accent-line",
+  signal: "bg-signal-tint border-signal-line",
+};
+const num = { normal: "text-fg-faint", observe: "text-accent", signal: "text-signal" };
+---
+
+<ol
+  aria-label={label}
+  class="m-0 flex list-none flex-col items-stretch gap-3 p-0 text-sm leading-[1.45] sm:flex-row sm:flex-wrap"
+>
+  {
+    steps.map((step, i) => {
+      const kind = step.kind ?? "normal";
+      const n = step.n ?? String(i + 1).padStart(2, "0");
+      return (
+        <>
+          {i > 0 && (
+            <li
+              aria-hidden="true"
+              class:list={[
+                "flex rotate-90 items-center justify-center self-center sm:rotate-0",
+                kind === "signal" ? "text-signal" : "text-fg-faint",
+              ]}
+            >
+              &rarr;
+            </li>
+          )}
+          <li class:list={["flex flex-[1_1_120px] flex-col gap-1.5 rounded-lg border p-3.5", box[kind]]}>
+            <span class:list={["font-mono text-[11px]", num[kind]]}>
+              {n}
+              {step.label && ` · ${step.label}`}
+            </span>
+            <b class="font-semibold">{step.title}</b>
+            {step.sub && <span class="text-fg-muted">{step.sub}</span>}
+          </li>
+        </>
+      );
+    })
+  }
+</ol>

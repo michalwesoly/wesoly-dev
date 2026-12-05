@@ -2,60 +2,64 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE, displayUrl } from "../config";
 
+// Rows under the email card. A link with an empty href in config.ts is hidden.
 const links = [
-  { label: "GitHub", href: SITE.github },
-  { label: "LinkedIn", href: SITE.linkedin },
+  { label: "GITHUB", href: SITE.github },
+  { label: "LINKEDIN", href: SITE.linkedin },
   { label: "RSS", href: "/rss.xml", text: "wesoly.dev/rss.xml" },
 ].filter((link) => link.href);
+
+const label = "font-mono text-xs tracking-[0.06em] text-fg-faint";
 ---
 
 <BaseLayout title="Contact" description="How to reach Michał Wesoły: email, GitHub, LinkedIn and RSS.">
-  <div class="flex flex-wrap gap-16 py-20 sm:py-24">
-    <section class="min-w-0 flex-[1_1_360px]">
-      <p class="eyebrow mb-5">Contact</p>
-      <h1
-        class="mb-6 font-serif text-[38px] leading-[1.12] font-medium tracking-[-0.02em] sm:text-5xl"
-      >
-        Get in touch.
-      </h1>
-      <p class="mb-5 text-[19px] text-ink-soft">
-        Questions about a post, an idea for a project, or a role in incident response or AI
-        security: email is the best way to reach me.
-      </p>
-      <p class="text-base text-ink-faint">
-        There is no contact form on this site, on purpose: fewer moving parts, nothing to spam,
-        nothing to break.
-      </p>
+  <div class="flex flex-wrap gap-x-20 gap-y-14 pt-16 pb-20 sm:pt-24 sm:pb-28">
+    <section class="min-w-0 flex-[1_1_380px]">
+      <p class="mb-6 font-mono text-[13px] tracking-[0.08em] text-accent">§ 03 · CONTACT</p>
+      <h1 class="wd-h1 mb-7">Always happy to <em class="text-accent">talk shop</em>.</h1>
+      <div class="flex max-w-[520px] flex-col gap-[18px]">
+        <p class="text-[19px] text-fg-2">
+          A question about a post, a hunting idea you want to compare notes on, a project you think
+          I should look at, or a role in cybersecurity. Email is the best way to reach me.
+        </p>
+        <p class="text-base text-fg-muted">
+          There is no contact form here, on purpose: fewer moving parts, nothing to spam, nothing to
+          break.
+        </p>
+      </div>
     </section>
 
     <section aria-label="Contact details" class="flex min-w-0 flex-[1_1_420px] flex-col">
       <a
         href={`mailto:${SITE.email}`}
-        class="card-link mb-4 flex flex-col gap-1.5 rounded-lg border border-line bg-surface p-6 sm:p-7"
+        class="group flex flex-col gap-2 rounded-[10px] border border-line bg-surface p-6 text-fg hover:border-line-strong hover:text-fg hover:no-underline sm:p-8"
       >
-        <span class="label text-muted">Email</span>
-        <span class="font-serif text-[26px] leading-[1.2] break-all text-ink underline decoration-accent decoration-2 underline-offset-[7px] sm:text-[30px]"
+        <span class:list={[label, "flex justify-between gap-3"]}>
+          <span>EMAIL</span><span>PREFERRED</span>
+        </span>
+        <span
+          class="font-serif text-[clamp(24px,20px+1.2vw,32px)] leading-[1.2] break-all underline decoration-accent decoration-2 underline-offset-[7px] group-hover:text-accent-hover"
           >{SITE.email}</span
         >
-        <span class="text-[15px] text-ink-faint">I usually reply within the same day.</span>
+        <span class="text-[15px] text-fg-muted">[Usual reply time, e.g. within a few days]</span>
       </a>
 
-      {
-        links.map(({ label, href, text }) => (
-          <a
-            href={href}
-            class="card-link flex items-center justify-between gap-4 border-b border-line px-1 py-5"
-          >
-            <span class="flex flex-col">
-              <span class="label text-muted">{label}</span>
-              <span>{text ?? displayUrl(href)}</span>
-            </span>
-            <span aria-hidden="true" class="text-muted">
-              &#8599;
-            </span>
-          </a>
-        ))
-      }
+      <div class="mt-6 border-t border-fg text-base">
+        {
+          links.map(({ label: name, href, text }) => (
+            <a
+              href={href}
+              class="grid min-h-11 grid-cols-[72px_minmax(0,1fr)_16px] items-center gap-3 border-b border-line py-3.5 text-[15px] text-fg hover:text-accent-hover hover:no-underline sm:grid-cols-[100px_minmax(0,1fr)_20px] sm:gap-4 sm:text-base"
+            >
+              <span class={label}>{name}</span>
+              <span class="break-words">{text ?? displayUrl(href)}</span>
+              <span aria-hidden="true" class="text-fg-faint">
+                &#8599;
+              </span>
+            </a>
+          ))
+        }
+      </div>
     </section>
   </div>
 </BaseLayout>

@@ -1,17 +1,16 @@
 ---
-// Sun/moon button that switches between light and dark mode.
+// Round moon/sun button that switches between light and dark mode.
 // Which icon shows is pure CSS (dark: classes), so it is right on first paint.
 // The choice is saved in localStorage and read by public/theme.js on every page.
 const icon = "absolute inset-0 m-auto h-[18px] w-[18px] transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none";
 ---
 
+<!-- The label says what a click does; the script below keeps it right for the current theme. -->
 <button
   type="button"
   data-theme-toggle
-  aria-label="Dark mode"
-  aria-pressed="false"
-  title="Toggle dark mode"
-  class="relative -my-2 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-ink hover:text-accent"
+  aria-label="Switch to dark mode"
+  class="relative inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line text-fg-2 hover:border-line-strong hover:text-accent-hover"
 >
   <!-- Moon: shown in light mode -->
   <svg
@@ -24,7 +23,7 @@ const icon = "absolute inset-0 m-auto h-[18px] w-[18px] transition-[opacity,tran
     stroke-linejoin="round"
     aria-hidden="true"
   >
-    <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>
   </svg>
   <!-- Sun: shown in dark mode -->
   <svg
@@ -47,8 +46,9 @@ const icon = "absolute inset-0 m-auto h-[18px] w-[18px] transition-[opacity,tran
 
   const isDark = () => root.getAttribute("data-theme") === "dark";
 
-  // Keep the button's pressed state in sync, also when the system theme changes.
-  const sync = () => button?.setAttribute("aria-pressed", String(isDark()));
+  // Keep the label in sync, also when the system theme changes.
+  const sync = () =>
+    button?.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode");
   sync();
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 

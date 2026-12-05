@@ -1,0 +1,29 @@
+---
+// A numbered figure: diagrams, step rows and anything visual.
+// <Figure num="01" caption="What a receiving server checks…" refs="RFC 7208 · 6376 · 7489">…</Figure>
+// Shown as "FIG. 01 — caption" with the technique or RFC IDs on the right.
+// Wide content scrolls sideways inside the figure on narrow screens.
+interface Props {
+  /** Figure number, e.g. "01". */
+  num: string;
+  /** One sentence, shown after the number. */
+  caption: string;
+  /** Optional IDs on the right, e.g. "AML.T0051.001 → T1567". */
+  refs?: string;
+}
+
+const { num, caption, refs } = Astro.props;
+---
+
+<figure class="wd-figure rounded-[10px] border border-line bg-surface p-5 sm:p-7">
+  <figcaption
+    class="mb-5 flex flex-wrap justify-between gap-x-6 gap-y-2 font-mono text-xs leading-normal tracking-[0.04em] text-fg-muted"
+  >
+    <span><span class="text-accent">FIG. {num}</span> — {caption}</span>
+    {refs && <span class="text-fg-faint">{refs}</span>}
+  </figcaption>
+  <!-- tabindex lets keyboard users scroll a wide figure sideways. -->
+  <div class="overflow-x-auto" tabindex="0" role="region" aria-label={`FIG. ${num}`}>
+    <slot />
+  </div>
+</figure>

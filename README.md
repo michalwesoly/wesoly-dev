@@ -36,8 +36,8 @@ npm run build   # static output in dist/
 
 ```
 src/
-  content/blog/       blog posts (Markdown)
-  content/projects/   project cards (Markdown)
+  content/posts/      blog posts (MDX), shown at /blog/<file name>/
+  content/projects/   projects (MDX), shown at /projects/<file name>/
   pages/              routes
   components/         UI components
   layouts/            page layout
