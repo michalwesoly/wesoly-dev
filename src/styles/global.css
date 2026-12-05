@@ -11,6 +11,7 @@
 
 /* Colour, font and size values live in tokens.css (--wd-* variables, light and dark). */
 @import "./tokens.css";
+@import "./diagrams.css";
 
 /* Tailwind class names for the tokens, e.g. bg-surface, text-fg-muted, border-line.
    "inline" makes each class use the variable itself, so classes follow the theme switch. */
@@ -112,7 +113,7 @@
 
 @layer components {
   /* Small uppercase mono labels (eyebrows, tags, status). */
-  .label {
+  .wd-label {
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.06em;
@@ -390,6 +391,120 @@
 
   .callout-warning .callout-label {
     color: var(--wd-signal);
+  }
+
+  /* `code` inside a table cell: mono text without the grey box (IDs like AML.T0051.001). */
+  .wd-prose .wd-table td code {
+    background: none;
+    padding: 0;
+    font-size: 13px;
+  }
+
+  /* Tables with four or more columns keep their width and scroll on phones. */
+  .wd-table table:has(th:nth-child(4)) {
+    min-width: 720px;
+  }
+
+  /* ---------- Project page body: full-width sections instead of a reading column ---------- */
+  .wd-prose.wd-project > * {
+    max-width: none;
+    margin: 0 0 20px;
+  }
+
+  .wd-prose.wd-project > p,
+  .wd-prose.wd-project > ul,
+  .wd-prose.wd-project > ol,
+  .wd-prose.wd-project > blockquote {
+    max-width: 680px;
+  }
+
+  .wd-prose.wd-project {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .wd-prose.wd-project > p {
+    color: var(--wd-text-2);
+  }
+
+  .wd-prose.wd-project > h2 {
+    gap: 16px;
+    margin: 0 0 24px;
+  }
+
+  /* Every section after the first starts with a rule, as in the mockup. */
+  .wd-prose.wd-project > h2 ~ h2 {
+    clear: both;
+    margin-top: 72px;
+    padding-top: 72px;
+    border-top: 1px solid var(--wd-line);
+  }
+
+  /* The first paragraph of the first section is a serif lede. */
+  .wd-prose.wd-project > h2:first-of-type + p {
+    font-family: var(--wd-font-serif);
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--wd-text);
+  }
+
+  .wd-prose.wd-project > .wd-figure,
+  .wd-prose.wd-project > .wd-columns {
+    margin-bottom: 24px;
+  }
+
+  .wd-prose.wd-project > .wd-roadmap {
+    margin-bottom: 48px;
+  }
+
+  /* Contents list: beside the first section on wide screens, above it on phones. */
+  .wd-prose.wd-project > .wd-contents {
+    margin-bottom: 40px;
+  }
+
+  @media (min-width: 900px) {
+    .wd-prose.wd-project > .wd-contents {
+      float: left;
+      width: 200px;
+      margin: 0 72px 32px 0;
+    }
+
+    /* Keep first-section blocks next to the contents list instead of wrapping under it. */
+    .wd-prose.wd-project > :not(.wd-contents, h2 ~ h2, h2 ~ h2 ~ *) {
+      display: flow-root;
+    }
+
+    .wd-prose.wd-project > h2:first-of-type {
+      display: flex;
+    }
+  }
+
+
+  .wd-prose.wd-project > .wd-contents li {
+    margin: 0;
+  }
+
+  /* <Columns>: first element left, the rest right; stacked on phones. */
+  .wd-columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px 56px;
+  }
+
+  .wd-columns > :first-child {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  .wd-columns > :not(:first-child) {
+    flex: 999 1 520px;
+    min-width: 0;
+  }
+
+  .wd-columns > :first-child > * {
+    margin: 0 0 16px;
+    color: var(--wd-text-2);
   }
 }
 

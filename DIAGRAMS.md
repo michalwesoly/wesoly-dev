@@ -109,3 +109,14 @@ Source Serif 4. Self-hosted.
   since several SVGs share one page.
 - `role="img"` + `aria-labelledby` pointing at `<title>` and `<desc>`.
 - No embedded fonts, images or scripts.
+
+## On the site
+
+- Save the file as `src/diagrams/fig-NN.svg` and use it in an `.mdx` file with
+  `<Figure num="NN" caption="…"><Diagram name="fig-NN" /></Figure>`.
+- The site's Content-Security-Policy blocks inline `<style>`, so the
+  `<style>` block inside the SVG is removed when it is placed on the page.
+  The real styles live in `src/styles/diagrams.css`, scoped to `svg.diagram`.
+  If a new diagram needs a class that is not there yet, add it to that file
+  (keep the `<style>` in the SVG too, so the file still looks right on its own).
+- Give the root `<svg>` the class `diagram`.

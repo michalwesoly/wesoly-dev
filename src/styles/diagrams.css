@@ -1,0 +1,128 @@
+/* Diagram styles (DIAGRAMS.md vocabulary), shared by every src/diagrams/fig-XX.svg.
+   Copied from the <style> block of fig-01.svg. Diagrams are inlined into the page,
+   and the CSP blocks <style> elements inside the page, so <Diagram> removes the
+   SVG's own <style> and these rules apply instead. Scoped to svg.diagram so the
+   generic class names (.label, .box, .red) never touch the rest of the site. */
+
+svg.diagram {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+}
+
+svg.diagram text {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+svg.diagram {
+  font-family: var(--wd-font-sans, Inter, system-ui, sans-serif);
+}
+
+svg.diagram .box {
+  fill: var(--wd-bg, #F6F3EC);
+  stroke: var(--wd-line-strong, #C9C0AE);
+  stroke-width: 1;
+}
+
+svg.diagram .box-key {
+  fill: var(--wd-bg, #F6F3EC);
+  stroke: var(--wd-text, #1E1D1A);
+  stroke-width: 1.5;
+}
+
+svg.diagram .box-attacker {
+  fill: var(--wd-bg, #F6F3EC);
+  stroke: var(--wd-signal, #B3261E);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+svg.diagram .box-impact {
+  fill: var(--wd-signal-tint, #F8E4E0);
+  stroke: var(--wd-signal-line, #E2B2A9);
+  stroke-width: 1;
+}
+
+svg.diagram .box-log {
+  fill: var(--wd-accent-tint, #E1EDEA);
+  stroke: var(--wd-accent-line, #A9CFC9);
+  stroke-width: 1;
+}
+
+svg.diagram .label {
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--wd-text, #1E1D1A);
+}
+
+svg.diagram .sub {
+  font-family: var(--wd-font-mono, "JetBrains Mono", monospace);
+  font-size: 12px;
+  fill: var(--wd-text-muted, #5A564E);
+}
+
+svg.diagram .log-text {
+  font-size: 13px;
+  fill: var(--wd-text, #1E1D1A);
+}
+
+svg.diagram .log-id {
+  font-family: var(--wd-font-mono, "JetBrains Mono", monospace);
+  font-weight: 600;
+  fill: var(--wd-accent, #1D6B66);
+}
+
+svg.diagram .red {
+  fill: var(--wd-signal, #B3261E);
+}
+
+svg.diagram .lane {
+  font-family: var(--wd-font-mono, "JetBrains Mono", monospace);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+svg.diagram .lane-red {
+  fill: var(--wd-signal, #B3261E);
+}
+
+svg.diagram .lane-teal {
+  fill: var(--wd-accent, #1D6B66);
+}
+
+svg.diagram .lane-muted {
+  font-size: 11px;
+  fill: var(--wd-text-faint, #6E6A61);
+}
+
+svg.diagram .arrow-attack {
+  stroke: var(--wd-signal, #B3261E);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+}
+
+svg.diagram .arrow-log {
+  stroke: var(--wd-accent, #1D6B66);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 5 4;
+  stroke-linecap: butt;
+}
+
+svg.diagram .boundary {
+  stroke: var(--wd-line-strong, #C9C0AE);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 4 5;
+}
+
+svg.diagram .head-attack {
+  fill: var(--wd-signal, #B3261E);
+}
+
+svg.diagram .head-log {
+  fill: var(--wd-accent, #1D6B66);
+}

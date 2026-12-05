@@ -130,11 +130,55 @@ Images go in `public/images/` and are used like this:
 
 ### Things to keep in mind
 
-- `<Figure>`, `<Flow>` and `<Callout>` need no import line.
+- `<Figure>`, `<Flow>`, `<Callout>`, `<Diagram>`, `<Badge>`, `<Columns>` and
+  `<Roadmap>` need no import line.
 - In `.mdx`, curly braces `{ }` and a bare `<` in normal text have special meaning.
   Inside code blocks and inline code they are fine. In text, write `&lt;` for `<`.
 - Figure numbers (`num="01"`) are written by hand: number them in order per post.
 - No emojis anywhere on the site.
+
+## Project pages
+
+A project is one `.mdx` file in `src/content/projects/` (copy `_template.mdx`).
+Each `##` heading becomes a numbered section (§ 01, § 02…) and an entry in the
+CONTENTS list beside the first section (shown when there are two or more).
+The first paragraph of the first section is shown larger, as the lede.
+
+On top of everything a post can use, project pages (and posts) can use:
+
+````mdx
+<Figure num="01" caption="Indirect prompt injection through an agent's tools" refs="AML.T0051.001 → T1567">
+  <Diagram name="fig-01" />
+</Figure>
+
+| ID    | Scenario                    | ATLAS            | Severity            |
+| ----- | --------------------------- | ---------------- | ------------------- |
+| PB-01 | Prompt injection via a tool | `AML.T0051.001`  | <Badge>HIGH</Badge> |
+
+<Columns>
+<div>
+Text on the left. Leave an empty line after `<div>` and before `</div>`.
+</div>
+
+```yaml title="playbooks/pb-01.yaml"
+id: PB-01
+```
+</Columns>
+
+<Roadmap
+  items={[
+    { version: "v0.1", text: "First four playbooks", status: "in-progress" },
+    { version: "v0.2", text: "Detection queries", status: "planned" },
+  ]}
+/>
+````
+
+- `<Diagram name="fig-01" />` shows `src/diagrams/fig-01.svg`. See `DIAGRAMS.md`.
+- `<Badge>HIGH</Badge>` is red; any other word gets a plain outline.
+- `<Columns>` puts its first block on the left and the rest on the right; on
+  phones they stack.
+- `<Roadmap>` status is `live`, `in-progress` or `planned`.
+- IDs written as `` `code` `` in a table are shown in mono without the grey box.
 
 ## Other things you can edit without touching the layout
 

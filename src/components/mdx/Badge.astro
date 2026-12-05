@@ -1,0 +1,13 @@
+---
+// Severity badge, e.g. in a table cell: <Badge>HIGH</Badge>.
+// HIGH is red (the red rule allows it for severity); anything else is a neutral outline.
+const text = (await Astro.slots.render("default")).trim();
+const high = text.toUpperCase() === "HIGH";
+---
+
+<span
+  class:list={[
+    "inline-block rounded border px-2 py-0.5 font-mono text-xs tracking-[0.06em] uppercase",
+    high ? "border-signal-line bg-signal-tint text-signal" : "border-line-strong text-fg-2",
+  ]}><Fragment set:html={text} /></span
+>

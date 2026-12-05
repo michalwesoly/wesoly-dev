@@ -1,0 +1,44 @@
+---
+// Bordered grid of label/value cells at the top of a project page.
+// The STATUS cell (first) gets the status dot; empty values are left out.
+import { STATUS_LABEL } from "../lib/content";
+
+interface Props {
+  status: keyof typeof STATUS_LABEL;
+  items: { label: string; value?: string }[];
+}
+
+const { status, items } = Astro.props;
+const cells = items.filter((item) => item.value);
+// Cells wrap like a grid; the last row stretches so no empty gap shows.
+const cell = "flex flex-[1_1_180px] flex-col gap-1.5 bg-bg px-5 py-4";
+const term = "text-[11px] tracking-[0.08em] text-fg-faint";
+---
+
+<dl
+  class="flex flex-wrap gap-px overflow-hidden rounded-lg border border-line bg-line font-mono text-[13px]"
+>
+  <div class={cell}>
+    <dt class={term}>STATUS</dt>
+    <dd class="m-0 inline-flex items-center gap-2">
+      <span
+        aria-hidden="true"
+        class:list={[
+          "box-border size-2 rounded-full",
+          status === "in-progress" && "bg-accent",
+          status === "live" && "bg-fg",
+          status === "planned" && "border border-fg-faint",
+        ]}
+      ></span>
+      {STATUS_LABEL[status]}
+    </dd>
+  </div>
+  {
+    cells.map(({ label, value }) => (
+      <div class={cell}>
+        <dt class={term}>{label}</dt>
+        <dd class="m-0">{value}</dd>
+      </div>
+    ))
+  }
+</dl>

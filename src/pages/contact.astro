@@ -33,7 +33,7 @@ const links = [
         href={`mailto:${SITE.email}`}
         class="card-link mb-4 flex flex-col gap-1.5 rounded-lg border border-line bg-surface p-6 sm:p-7"
       >
-        <span class="label text-muted">Email</span>
+        <span class="wd-label text-muted">Email</span>
         <span class="font-serif text-[26px] leading-[1.2] break-all text-ink underline decoration-accent decoration-2 underline-offset-[7px] sm:text-[30px]"
           >{SITE.email}</span
         >
@@ -47,7 +47,7 @@ const links = [
             class="card-link flex items-center justify-between gap-4 border-b border-line px-1 py-5"
           >
             <span class="flex flex-col">
-              <span class="label text-muted">{label}</span>
+              <span class="wd-label text-muted">{label}</span>
               <span>{text ?? displayUrl(href)}</span>
             </span>
             <span aria-hidden="true" class="text-muted">

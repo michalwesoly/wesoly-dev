@@ -1,0 +1,115 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MetaGrid from "../../components/MetaGrid.astro";
+import { mdxComponents } from "../../components/mdx";
+import { getPosts, getProjects, type Project } from "../../lib/content";
+import { displayUrl } from "../../config";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { id, title, kind, repoUrl, status, version, mappedTo, stack, licence, updated, summary } =
+  project.data;
+const { Content, headings } = await render(project);
+
+// Contents list from the body's h2s, numbered like the sections (§ 01, § 02…).
+const sections = headings.filter((h) => h.depth === 2);
+
+// Posts that name this project in "related:" (published only on the live site).
+const relatedPosts = (await getPosts()).filter((p) => p.data.related === id);
+---
+
+<BaseLayout title={title} description={summary}>
+  <section class="pt-12 pb-10 sm:pt-16">
+    <p class="mb-10 font-mono text-[13px] text-fg-faint">
+      <a href="/projects/" class="text-fg-muted">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-accent">{id}</span>
+    </p>
+    <p class="mb-5 font-mono text-[13px] tracking-[0.08em] text-accent">
+      {kind ? `${id} · ${kind}` : id}
+    </p>
+    <h1 class="wd-h1 mb-4 max-w-[820px]">{title}</h1>
+    {
+      repoUrl && (
+        <p class="font-mono text-[15px] break-words">
+          <a href={repoUrl}>{displayUrl(repoUrl)} &#8599;</a>
+        </p>
+      )
+    }
+  </section>
+
+  <div class="mb-[72px]">
+    <MetaGrid
+      status={status}
+      items={[
+        { label: "VERSION", value: version },
+        { label: "MAPPED TO", value: mappedTo },
+        { label: "STACK", value: stack.join(" · ") },
+        { label: "LICENCE", value: licence },
+        { label: "UPDATED", value: updated },
+      ]}
+    />
+  </div>
+
+  <!-- Body: sections are numbered § 01, § 02… by CSS; the contents list sits
+       next to the first section on wide screens. -->
+  <div class="wd-prose wd-sections wd-project pb-20">
+    {
+      sections.length > 1 && (
+        <nav aria-label="On this page" class="wd-contents text-[15px]">
+          <p class="mb-3 font-mono text-[11px] tracking-[0.08em] text-fg-faint">CONTENTS</p>
+          <ol class="m-0 flex list-none flex-col border-t border-line p-0">
+            {sections.map((h, i) => (
+              <li class="m-0 border-b border-line">
+                <a
+                  href={`#${h.slug}`}
+                  class="flex gap-3 py-2.5 text-fg no-underline hover:text-accent-hover"
+                >
+                  <span
+                    class:list={["pt-0.5 font-mono text-xs", i === 0 ? "text-accent" : "text-fg-faint"]}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    <Content components={mdxComponents} />
+  </div>
+
+  {
+    relatedPosts.length > 0 && (
+      <div class="-mt-8 flex flex-col gap-4 pb-[88px]">
+        {relatedPosts.map((post) => (
+          <a
+            href={`/blog/${post.id}/`}
+            class="group flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-[10px] border border-line bg-surface px-7 py-6 text-fg hover:border-line-strong hover:text-fg hover:no-underline"
+          >
+            <span class="flex flex-col gap-1">
+              <span class="font-mono text-xs tracking-[0.06em] text-fg-faint">
+                RELATED · <span class="text-accent">{post.data.id}</span>
+              </span>
+              <span class="font-serif text-[22px] group-hover:text-accent-hover">{post.data.title}</span>
+            </span>
+            <span aria-hidden="true" class="text-accent">
+              &rarr;
+            </span>
+          </a>
+        ))}
+      </div>
+    )
+  }
+</BaseLayout>
