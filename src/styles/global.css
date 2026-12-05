@@ -23,8 +23,44 @@
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
+/* Dark mode: same token names, night values (from the -dark mock-ups).
+   public/theme.js sets data-theme on <html> before the page paints. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #151412;
+  --color-surface: #1e1c19;
+  --color-ink: #ece7dc;
+  --color-ink-soft: #cbc5b8;
+  --color-muted: #958f83;
+  --color-line: #2e2b27;
+  --color-line-strong: #4a463f;
+  --color-accent: #e3916b;
+  --color-accent-hover: #f2b394;
+}
+
+/* Smooth fade between themes. Added only while switching, so normal hovers stay instant. */
+:root.theme-transition,
+:root.theme-transition *,
+:root.theme-transition *::before,
+:root.theme-transition *::after {
+  transition:
+    background-color 350ms ease,
+    color 350ms ease,
+    border-color 350ms ease,
+    fill 350ms ease,
+    stroke 350ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root.theme-transition,
+  :root.theme-transition * {
+    transition: none !important;
+  }
+}
+
 @layer base {
   html {
+    color-scheme: light;
     background-color: var(--color-bg);
     -webkit-text-size-adjust: 100%;
   }

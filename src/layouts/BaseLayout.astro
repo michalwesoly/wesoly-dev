@@ -28,6 +28,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: blog`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#F6F3EC" />
+    <!-- Sets light/dark before first paint. Must stay a blocking file in <head>. -->
+    <script is:inline src="/theme.js"></script>
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title ?? SITE.name} />
     <meta property="og:description" content={description} />
