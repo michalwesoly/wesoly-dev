@@ -4,10 +4,10 @@ Source for [wesoly.dev](https://wesoly.dev), the personal site of Michał Wesoł
 
 ## How it's built
 
-- **[Astro](https://astro.build)** with fully static output: no server code, functions or workers.
+- **[Astro](https://astro.build)** with fully static output: no server code.
 - **Tailwind CSS** for styling. Fonts are self-hosted (Source Serif 4, Inter, JetBrains Mono).
 - **Markdown** content collections for blog posts and projects, with an RSS feed at `/rss.xml`.
-- **Cloudflare Pages** for hosting, with Cloudflare Web Analytics as the only analytics.
+- **Cloudflare Workers** for hosting, serving the built files as static assets only (no Worker script; see `wrangler.jsonc`), with Cloudflare Web Analytics as the only analytics.
 
 Nothing loads from third parties at runtime: no trackers, embeds, external scripts or web fonts.
 
