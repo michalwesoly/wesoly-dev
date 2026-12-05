@@ -58,6 +58,19 @@ const projects = defineCollection({
     summary: z.string(),
     // Short labels on the project card. Leave out to use the stack.
     cardLabels: z.array(z.string()).optional(),
+    // Optional mini attack path on the large home-page card (featured project only).
+    // kind: normal | key (the component it is about) | attacker | impact
+    path: z
+      .object({
+        steps: z.array(
+          z.object({
+            label: z.string(),
+            kind: z.enum(["normal", "key", "attacker", "impact"]).default("normal"),
+          }),
+        ),
+        caption: z.string(),
+      })
+      .optional(),
     // The featured project is the large card on the home page (only one).
     featured: z.boolean().default(false),
     // Order on the home page and projects page (1 first).

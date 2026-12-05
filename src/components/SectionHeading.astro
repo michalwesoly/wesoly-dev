@@ -1,0 +1,20 @@
+---
+// "§ 01  Writing ........ All posts →"
+interface Props {
+  /** Section number, e.g. "01". */
+  num: string;
+  title: string;
+  /** Optional link on the right. */
+  linkHref?: string;
+  linkLabel?: string;
+}
+
+const { num, title, linkHref, linkLabel } = Astro.props;
+---
+
+<div class="mb-8 flex flex-wrap items-baseline justify-between gap-3">
+  <h2 class="wd-h2 m-0 flex items-baseline gap-4">
+    <span class="wd-section-num">§ {num}</span>{title}
+  </h2>
+  {linkHref && <a href={linkHref} class="text-[15px]">{linkLabel} &rarr;</a>}
+</div>

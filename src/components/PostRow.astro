@@ -1,27 +1,51 @@
 ---
+// One post in a list: ID and date | title, summary, tags | arrow.
 import type { Post } from "../lib/content";
-import { formatDate } from "../lib/content";
+import { formatDate, readingMinutes } from "../lib/content";
 
 interface Props {
   post: Post;
 }
 
 const { post } = Astro.props;
-const { title, description, date, tags, draft } = post.data;
+const { id, title, description, date, tags, draft } = post.data;
+const published = !draft && date;
+const meta = [...tags, ...(published ? [`${readingMinutes(post.body)} min`] : [])];
 ---
 
 <a
   href={`/blog/${post.id}/`}
-  class="card-link group grid grid-cols-1 gap-2 border-b border-line py-6 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-6"
+  class="group grid grid-cols-1 gap-x-8 gap-y-3 border-b border-line py-7 text-fg hover:text-fg hover:no-underline sm:grid-cols-[136px_minmax(0,1fr)_20px]"
 >
-  <span class="font-mono text-[13px] text-muted sm:pt-1.5">
-    {draft || !date ? "Draft" : <time datetime={date.toISOString()}>{formatDate(date)}</time>}
+  <span class="flex gap-4 font-mono text-xs tracking-[0.04em] sm:flex-col sm:gap-1 sm:pt-1.5">
+    <span class="text-accent">{id}</span>
+    {
+      published ? (
+        <time datetime={date.toISOString()} class="text-fg-faint">
+          {formatDate(date)}
+        </time>
+      ) : (
+        <span class="text-fg-faint">DRAFT</span>
+      )
+    }
   </span>
-  <span class="flex flex-col gap-1.5">
-    <span class="font-serif text-[22px] leading-[1.3] group-hover:text-accent sm:text-2xl"
-      >{title}</span
-    >
-    <span class="text-base text-ink-faint">{description}</span>
-    {tags.length > 0 && <span class="label text-muted">{tags.join(" · ")}</span>}
+  <span class="flex min-w-0 flex-col gap-2">
+    <span class="font-serif text-[22px] leading-[1.3] group-hover:text-accent-hover sm:text-[25px]">
+      {title}
+    </span>
+    <span class="text-base text-fg-muted">{description}</span>
+    {
+      meta.length > 0 && (
+        <span class="font-mono text-xs tracking-[0.04em] text-fg-faint uppercase">
+          {meta.join(" · ")}
+        </span>
+      )
+    }
+  </span>
+  <span
+    aria-hidden="true"
+    class="hidden pt-1.5 text-fg-faint group-hover:text-accent-hover sm:block"
+  >
+    &rarr;
   </span>
 </a>

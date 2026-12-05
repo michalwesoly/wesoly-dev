@@ -25,7 +25,7 @@ const projects = await getProjects();
   </section>
 
   <div class="grid grid-cols-1 gap-6 pb-24 md:grid-cols-2">
-    {projects.map((project) => <ProjectCard project={project} showRepo />)}
+    {projects.map((project) => <ProjectCard project={project} />)}
     <EmptyNote label="Next">More projects are on the way.</EmptyNote>
   </div>
 </BaseLayout>

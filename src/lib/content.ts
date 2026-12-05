@@ -16,7 +16,7 @@ function assertUniqueIds(entries: { id: string; data: { id: string } }[], kind: 
 }
 
 /**
- * Blog posts, newest first (by ID, so drafts without a date sort correctly too).
+ * Blog posts: published ones newest first, then drafts.
  * Drafts (draft: true) show up in `npm run dev` so you can preview them,
  * but are left out of the real build.
  */
@@ -32,7 +32,15 @@ export async function getPosts(): Promise<Post[]> {
   }
   return all
     .filter(({ data }) => (import.meta.env.PROD ? !data.draft : true))
-    .sort((a, b) => b.data.id.localeCompare(a.data.id));
+    .sort((a, b) => {
+      // Published posts first, newest first; then drafts in ID order (dev only).
+      const ta = a.data.draft ? null : a.data.date!.valueOf();
+      const tb = b.data.draft ? null : b.data.date!.valueOf();
+      if (ta !== null && tb !== null) return tb - ta || b.data.id.localeCompare(a.data.id);
+      if (ta !== null) return -1;
+      if (tb !== null) return 1;
+      return a.data.id.localeCompare(b.data.id);
+    });
 }
 
 /** Projects in their `order` (1 first), then by ID. */

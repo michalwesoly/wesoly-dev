@@ -1,0 +1,24 @@
+---
+// Project status: a small dot plus its label, in mono capitals.
+// in-progress = filled teal, planned = hollow ring, live = filled text colour.
+import { STATUS_LABEL } from "../lib/content";
+
+interface Props {
+  status: keyof typeof STATUS_LABEL;
+}
+
+const { status } = Astro.props;
+---
+
+<span class:list={["inline-flex items-center gap-2", status === "planned" ? "text-fg-faint" : "text-fg"]}>
+  <span
+    aria-hidden="true"
+    class:list={[
+      "box-border size-2 rounded-full",
+      status === "in-progress" && "bg-accent",
+      status === "live" && "bg-fg",
+      status === "planned" && "border border-fg-faint",
+    ]}
+  ></span>
+  {STATUS_LABEL[status].toUpperCase()}
+</span>

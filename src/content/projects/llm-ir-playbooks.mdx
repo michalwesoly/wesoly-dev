@@ -12,6 +12,14 @@ licence: "[MIT]"
 updated: "2026-12"
 summary: "Playbooks for prompt injection, data leakage through tools and compromised plugins, each mapped to MITRE ATLAS and ATT&CK, with the telemetry a responder needs at every step."
 cardLabels: [Markdown, YAML, ATLAS]
+path:
+  caption: FIG. 01 · AML.T0051.001
+  steps:
+    - { label: untrusted input, kind: attacker }
+    - { label: retrieval tool }
+    - { label: LLM agent, kind: key }
+    - { label: action tool }
+    - { label: exfiltration, kind: impact }
 featured: true
 order: 1
 ---

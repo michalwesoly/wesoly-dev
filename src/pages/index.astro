@@ -1,72 +1,60 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SectionHeader from "../components/SectionHeader.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import NowBox from "../components/NowBox.astro";
 import PostRow from "../components/PostRow.astro";
+import FeaturedProject from "../components/FeaturedProject.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import EmptyNote from "../components/EmptyNote.astro";
 import { getPosts, getProjects } from "../lib/content";
-import { SITE } from "../config";
+import { FOCUS, CERTIFICATIONS, TOOLS } from "../data/profile";
 
+// Latest three posts. Drafts appear in `npm run dev` only.
 const posts = (await getPosts()).slice(0, 3);
-const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 2);
 
-const focus = [
-  {
-    term: "Incident response",
-    text: "Triage, investigation and containment, from first alert to lessons learned.",
-  },
-  {
-    term: "Detection & hunting",
-    text: "Threat hunting and IOC/TTP analysis mapped to MITRE ATT&CK.",
-  },
-  {
-    term: "AI security",
-    text: "How LLMs and agents get attacked, and what responders need to see when they do.",
-  },
-];
+// The featured project gets the large card; the others get small cards below it.
+const projects = await getProjects();
+const featured = projects.find((p) => p.data.featured);
+const others = projects.filter((p) => p !== featured);
 
-// Add new certifications here as they are earned.
-const certifications = [{ name: "CompTIA Security+", detail: "Certified · 2025" }];
-
-const tools = [
-  "Splunk · SPL",
-  "Google SecOps · YARA-L",
-  "CrowdStrike Falcon · CQL",
-  "Microsoft Defender XDR · KQL",
-  "Microsoft Entra ID",
-  "Torq · SOAR",
-  "Wiz",
-  "Proofpoint",
-  "Python",
-  "Go (learning)",
-];
-
-const rowLabel = "label shrink-0 basis-[140px] text-[13px] text-muted";
+const rowLabel =
+  "m-0 flex-[0_0_140px] font-mono text-xs font-normal tracking-[0.08em] text-fg-faint";
 ---
 
 <BaseLayout>
-  <section class="max-w-[820px] pt-20 pb-16">
-    <p class="eyebrow mb-6">Security engineer · {SITE.location}</p>
-    <h1
-      class="mb-6 font-serif text-[40px] leading-[1.1] font-medium tracking-[-0.02em] sm:text-[50px]"
-    >
-      Incident response, detection, and the security of AI systems.
-    </h1>
-    <p class="max-w-[640px] text-[19px] text-ink-soft">
-      I'm Michał, an incident responder. I write about what changes when the systems we defend are
-      built on AI. <a href="#background">More about me</a>
-    </p>
+  <!-- Intro and Now box -->
+  <section class="flex flex-wrap items-start gap-x-20 gap-y-12 pt-16 pb-16 sm:pt-24 sm:pb-[88px]">
+    <div class="min-w-0 flex-[999_1_560px]">
+      <h1 class="wd-h1 mb-8">
+        I investigate security incidents, and I write down what they <em class="text-accent italic"
+          >teach me</em
+        >.
+      </h1>
+      <div class="flex max-w-[600px] flex-col gap-[18px] text-[19px] text-fg-2">
+        <p>
+          I came to security from data engineering, so most investigations still feel like a data
+          problem to me: find the right logs, then ask them better questions.
+        </p>
+        <p>
+          Lately I keep wondering what an incident looks like when the thing that got tricked is an
+          AI agent. I don't have neat answers yet. This is where I work them out, in public, for the
+          first time.
+        </p>
+      </div>
+      <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-base">
+        <a href="#writing">Read the notes &darr;</a>
+        <a href="#background" class="text-fg-muted">More about me</a>
+      </p>
+    </div>
+    <NowBox />
   </section>
 
-  <section class="border-t border-line py-16">
-    <SectionHeader
-      title="Writing"
-      linkHref={posts.length ? "/blog" : undefined}
-      linkLabel="All posts"
-    />
+  <!-- § 01 Writing -->
+  <section id="writing" class="scroll-mt-4 border-t border-line py-[72px]">
+    <SectionHeading num="01" title="Writing" linkHref="/blog/" linkLabel="All posts" />
     {
       posts.length ? (
-        <div class="flex flex-col">
+        <div class="-mt-2 flex flex-col border-t border-line">
           {posts.map((post) => (
             <PostRow post={post} />
           ))}
@@ -79,51 +67,81 @@ const rowLabel = "label shrink-0 basis-[140px] text-[13px] text-muted";
     }
   </section>
 
-  <section class="border-t border-line py-16">
-    <SectionHeader title="Selected projects" linkHref="/projects" linkLabel="All projects" />
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-      {featured.map((project) => <ProjectCard project={project} fallbackHref="/projects" />)}
-      {
-        featured.length < 2 && (
-          <EmptyNote label="Next">More projects from incident response and AI security are on the way.</EmptyNote>
-        )
-      }
-    </div>
+  <!-- § 02 Projects -->
+  <section class="border-t border-line py-[72px]">
+    <SectionHeading num="02" title="Projects" linkHref="/projects/" linkLabel="All projects" />
+    {featured && <FeaturedProject project={featured} />}
+    {
+      others.length > 0 && (
+        <div class="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-6">
+          {others.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      )
+    }
   </section>
 
-  <section id="background" class="scroll-mt-8 border-t border-line pt-16 pb-24">
-    <SectionHeader title="Background" linkHref="/contact" linkLabel="Get in touch" />
-    <div class="flex flex-wrap gap-x-16 gap-y-8">
+  <!-- § 03 Background (the old /about page redirects here) -->
+  <section id="background" class="scroll-mt-4 border-t border-line pt-[72px] pb-24">
+    <SectionHeading num="03" title="Background" linkHref="/contact/" linkLabel="Get in touch" />
+    <div class="flex flex-wrap gap-x-[72px] gap-y-8">
       <div class="flex min-w-0 flex-[999_1_460px] flex-col gap-4">
-        <p class="font-serif text-[22px] leading-normal">
-          I'm a security engineer based in Poznań, working in incident response.
+        <p class="font-serif text-[22px] leading-[1.45] sm:text-2xl">
+          At work I chase incidents. Outside of it, I mostly chase the next long run.
         </p>
-        <p class="text-ink-soft">
-          I started in data analytics and data engineering, which is still how I approach security:
-          as a data problem. Today I investigate incidents, hunt across EDR and SIEM telemetry, and
-          work with red teams on purple-team exercises to turn findings into detections.
+        <p class="text-fg-2">
+          Day to day I work in incident response: working out whether an alert is real, scoping what
+          an attacker touched, and getting things back to a known-good state. Between incidents I go
+          threat hunting across EDR and SIEM telemetry, starting from an ATT&CK technique or a hunch
+          and working backwards through the data.
+        </p>
+        <p class="text-fg-2">
+          The best hunts end as detections, so nobody has to ask the same question by hand twice.
+          I've started asking those questions about AI systems too: what an agent with tool access
+          leaves in the logs, what it doesn't, and what a responder would need to see when one gets
+          tricked.
+        </p>
+        <p class="text-fg-2">
+          Running is my reset. I follow a structured plan, mostly building towards half marathons,
+          and log every run on a Garmin. Old data-engineering habits: I still can't resist looking
+          at the charts afterwards.
         </p>
       </div>
-      <dl class="flex min-w-0 flex-[1_1_280px] flex-col gap-5">
+      <dl class="m-0 flex min-w-0 flex-[1_1_300px] flex-col border-t border-fg">
         {
-          focus.map(({ term, text }) => (
-            <div class="flex flex-col gap-1">
-              <dt class="label text-accent">{term}</dt>
-              <dd class="text-[15px] text-ink-soft">{text}</dd>
+          FOCUS.map(({ title, text }, i) => (
+            <div class="grid grid-cols-[40px_minmax(0,1fr)] gap-x-3 gap-y-1 border-b border-line py-4">
+              <span aria-hidden="true" class="pt-0.5 font-mono text-xs text-accent">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <dt class="text-[15px] font-semibold">{title}</dt>
+                <dd class="m-0 text-[15px] text-fg-muted">{text}</dd>
+              </div>
             </div>
           ))
         }
       </dl>
     </div>
 
-    <div class="mt-10 flex flex-wrap items-start gap-x-12 gap-y-4 border-t border-line pt-6">
-      <h3 class:list={[rowLabel, "pt-3.5"]}>Certifications</h3>
+    <div class="mt-12 flex flex-wrap items-start gap-x-12 gap-y-4 border-t border-line pt-6">
+      <h3 class:list={[rowLabel, "pt-3.5"]}>CERTIFICATIONS</h3>
       <ul class="flex min-w-0 flex-[1_1_400px] flex-wrap gap-3">
         {
-          certifications.map(({ name, detail }) => (
-            <li class="flex flex-col gap-0.5 rounded-md border border-line bg-surface px-[18px] py-3">
-              <span class="font-serif text-[19px] font-medium">{name}</span>
-              <span class="label text-muted">{detail}</span>
+          CERTIFICATIONS.map(({ name, year, pending }, i) => (
+            <li
+              class:list={[
+                "flex flex-col gap-0.5 rounded-md px-[18px] py-3",
+                pending ? "border border-dashed border-line-strong" : "border border-line bg-surface",
+              ]}
+            >
+              <span class:list={["font-serif text-[19px]", pending ? "text-fg-muted" : "font-medium"]}>
+                {name}
+              </span>
+              <span class="font-mono text-xs tracking-[0.05em] text-fg-faint">
+                CERT-{String(i + 1).padStart(2, "0")} · {pending ? "PENDING" : year}
+              </span>
             </li>
           ))
         }
@@ -131,9 +149,9 @@ const rowLabel = "label shrink-0 basis-[140px] text-[13px] text-muted";
     </div>
 
     <div class="mt-6 flex flex-wrap items-start gap-x-12 gap-y-4 border-t border-line pt-6">
-      <h3 class:list={[rowLabel, "pt-2"]}>Tools I use</h3>
+      <h3 class:list={[rowLabel, "pt-2"]}>TOOLS</h3>
       <ul class="flex min-w-0 flex-[1_1_400px] flex-wrap gap-2.5 font-mono text-[13px]">
-        {tools.map((tool) => <li class="rounded-full border border-line-strong px-3.5 py-1.5">{tool}</li>)}
+        {TOOLS.map((tool) => <li class="rounded-full border border-line-strong px-3.5 py-1.5">{tool}</li>)}
       </ul>
     </div>
   </section>

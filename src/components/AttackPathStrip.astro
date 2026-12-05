@@ -1,0 +1,36 @@
+---
+// Mini attack path for the featured project card: plain HTML, not an SVG.
+// Red only for the attacker-controlled input, the arrows of the attack and the impact.
+interface Props {
+  steps: { label: string; kind: "normal" | "key" | "attacker" | "impact" }[];
+  caption: string;
+}
+
+const { steps, caption } = Astro.props;
+const box = {
+  normal: "border border-line-strong",
+  key: "border border-fg font-medium",
+  attacker: "border border-dashed border-signal text-signal",
+  impact: "border border-signal-line bg-signal-tint text-signal",
+};
+---
+
+<span
+  role="img"
+  aria-label={`Attack path: ${steps.map((s) => s.label).join(", ")}`}
+  class="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-bg p-5 font-mono text-xs"
+>
+  {
+    steps.map((step, i) => (
+      <>
+        {i > 0 && (
+          <span aria-hidden="true" class="text-signal">
+            &rarr;
+          </span>
+        )}
+        <span class:list={["rounded-md px-3 py-2", box[step.kind]]}>{step.label}</span>
+      </>
+    ))
+  }
+  <span class="flex-[1_1_160px] text-right tracking-[0.04em] text-fg-faint">{caption}</span>
+</span>
