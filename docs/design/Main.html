@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>wesoly.dev — Home</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EC;color-scheme:light}
+a{color:#1D6B66;text-decoration:none}a:hover{color:#14504C;text-decoration:underline}
+p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+::selection{background:#CFE6E2}
+a:focus-visible,button:focus-visible{outline:2px solid #1D6B66;outline-offset:3px}
+</style>
+</helmet>
+<div style="background: #F6F3EC; color: #1E1D1A; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.65; min-height: 100%;">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 32px; box-sizing: border-box;">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; padding: 28px 0; border-bottom: 1px solid #DCD5C7;">
+<a href="Main.html" style="display: inline-flex; align-items: baseline; gap: 12px; min-height: 44px; align-items: center; color: #1E1D1A;"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em;">Michał Wesoły</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6A61;">wesoly.dev</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 15px;">
+<a href="#writing" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #1E1D1A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6A61;">01</span>Writing</a>
+<a href="Project.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #1E1D1A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6A61;">02</span>Projects</a>
+<a href="Contact.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #1E1D1A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6A61;">03</span>Contact</a>
+<a href="Main-dark.html" aria-label="Switch to dark mode" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #DCD5C7; border-radius: 999px; color: #3A3833;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></a>
+</nav>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 80px; padding: 96px 0 88px;">
+<div style="flex: 999 1 560px; min-width: 0;">
+<h1 style="margin: 0 0 32px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 52px; line-height: 1.1; letter-spacing: -0.02em;">I investigate security incidents, and I write down what they <em style="font-style: italic; color: rgb(29, 107, 102)">teach me</em>.</h1>
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 600px; font-size: 19px; color: #3A3833;">
+<p style="margin: 0;">I came to security from data engineering, so most investigations still feel like a data problem to me: find the right logs, then ask them better questions.</p>
+<p style="margin: 0;">Lately I keep wondering what an incident looks like when the thing that got tricked is an AI agent. I don't have neat answers yet. This is where I work them out, in public, for the first time.</p>
+</div>
+<p style="margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 16px;"><a href="#writing">Read the notes ↓</a><a href="#background" style="color: #5A564E;">More about me</a></p>
+</div>
+<aside aria-label="Now" style="flex: 1 1 260px; min-width: 0; margin-top: 8px; padding: 24px; background: #EDE8DD; border: 1px solid #DCD5C7; border-radius: 10px;">
+<p style="margin: 0 0 16px; display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A61;"><span>NOW</span><span>DEC 2026</span></p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.5; color: #3A3833;">
+<li style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px;"><span aria-hidden="true" style="color: #1D6B66;">→</span><span>Drafting <a href="Post.html">LOG-002</a>, my first go at mapping an agent incident to MITRE ATLAS</span></li>
+<li style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px;"><span aria-hidden="true" style="color: #1D6B66;">→</span><span>Learning Go, one small security tool at a time</span></li>
+<li style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px;"><span aria-hidden="true" style="color: #1D6B66;">→</span><span>Picking up tennis, still very much a beginner</span></li>
+</ul>
+<p style="margin: 20px 0 0; padding-top: 16px; border-top: 1px solid #DCD5C7; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6A61;">Poznań, PL · 52.41°N 16.93°E</p>
+</aside>
+</section>
+
+<section id="writing" style="padding: 72px 0; border-top: 1px solid #DCD5C7;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 24px;">
+<h2 style="margin: 0; display: flex; align-items: baseline; gap: 16px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 34px; letter-spacing: -0.01em;"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 13px; letter-spacing: 0.04em; color: #1D6B66;">§ 01</span>Writing</h2>
+<a href="Post.html" style="font-size: 15px;">All posts →</a>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #DCD5C7;">
+<a href="Post.html" style="display: grid; grid-template-columns: 136px minmax(0, 1fr) 20px; gap: 8px 32px; padding: 28px 0; border-bottom: 1px solid #DCD5C7; color: #1E1D1A;">
+<span style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em;"><span style="color: #1D6B66;">LOG-001</span><span style="color: #6E6A61;">2026-12-15</span></span>
+<span style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; line-height: 1.3;">Setting up wesoly.dev: email, DMARC and security headers on a $0 stack</span>
+<span style="font-size: 16px; color: #5A564E;">Cloudflare, Astro and a few DNS records, and what the DMARC reports showed in week one.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: #6E6A61;">EMAIL SECURITY · DNS · HARDENING · 7 MIN</span>
+</span>
+<span aria-hidden="true" style="padding-top: 6px; color: #6E6A61;">→</span>
+</a>
+<a href="Post.html" style="display: grid; grid-template-columns: 136px minmax(0, 1fr) 20px; gap: 8px 32px; padding: 28px 0; border-bottom: 1px solid #DCD5C7; color: #1E1D1A;">
+<span style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em;"><span style="color: #1D6B66;">LOG-002</span><span style="color: #6E6A61;">DRAFT</span></span>
+<span style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; line-height: 1.3;">Mapping an LLM-agent incident to MITRE ATLAS</span>
+<span style="font-size: 16px; color: #5A564E;">How a familiar IR playbook changes when the compromised component is an AI agent with tool access.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: #6E6A61;">INCIDENT RESPONSE · AI SECURITY</span>
+</span>
+<span aria-hidden="true" style="padding-top: 6px; color: #6E6A61;">→</span>
+</a>
+<a href="Post.html" style="display: grid; grid-template-columns: 136px minmax(0, 1fr) 20px; gap: 8px 32px; padding: 28px 0; border-bottom: 1px solid #DCD5C7; color: #1E1D1A;">
+<span style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em;"><span style="color: #1D6B66;">LOG-003</span><span style="color: #6E6A61;">DRAFT</span></span>
+<span style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; line-height: 1.3;">Built in an evening: shipping this site with an AI coding agent</span>
+<span style="font-size: 16px; color: #5A564E;">What went fast, what I had to check by hand, and the security review I still did myself.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: #6E6A61;">AI TOOLS · WEB SECURITY</span>
+</span>
+<span aria-hidden="true" style="padding-top: 6px; color: #6E6A61;">→</span>
+</a>
+</div>
+</section>
+
+<section style="padding: 72px 0; border-top: 1px solid #DCD5C7;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 32px;">
+<h2 style="margin: 0; display: flex; align-items: baseline; gap: 16px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 34px; letter-spacing: -0.01em;"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 13px; letter-spacing: 0.04em; color: #1D6B66;">§ 02</span>Projects</h2>
+<a href="Project.html" style="font-size: 15px;">All projects →</a>
+</div>
+
+<a href="Project.html" style="display: flex; flex-direction: column; gap: 20px; padding: 36px; background: #EDE8DD; border: 1px solid #DCD5C7; border-radius: 10px; color: #1E1D1A;">
+<span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em;">
+<span style="display: inline-flex; align-items: center; gap: 12px;"><span style="color: #1D6B66;">PRJ-01</span><span style="color: #C9C0AE;">/</span><span style="display: inline-flex; align-items: center; gap: 8px; color: #1E1D1A;"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #1D6B66;"></span>IN PROGRESS</span></span>
+<span style="color: #6E6A61;">MARKDOWN · YAML · ATLAS</span>
+</span>
+<span style="display: flex; flex-direction: column; gap: 6px;">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; line-height: 1.2; letter-spacing: -0.01em;">Incident response playbooks for LLM agents</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5A564E;">llm-ir-playbooks</span>
+</span>
+<span style="max-width: 680px; font-size: 16px; color: #3A3833;">Playbooks for prompt injection, data leakage through tools and compromised plugins, each mapped to MITRE ATLAS and ATT&amp;CK, with the telemetry a responder needs at every step.</span>
+<span role="img" aria-label="Attack path: untrusted input, retrieval tool, LLM agent, action tool, exfiltration" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 20px; background: #F6F3EC; border: 1px solid #DCD5C7; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+<span style="padding: 8px 12px; border: 1px dashed #B3261E; border-radius: 6px; color: #B3261E;">untrusted input</span>
+<span aria-hidden="true" style="color: #B3261E;">→</span>
+<span style="padding: 8px 12px; border: 1px solid #C9C0AE; border-radius: 6px;">retrieval tool</span>
+<span aria-hidden="true" style="color: #B3261E;">→</span>
+<span style="padding: 8px 12px; border: 1px solid #1E1D1A; border-radius: 6px; font-weight: 500;">LLM agent</span>
+<span aria-hidden="true" style="color: #B3261E;">→</span>
+<span style="padding: 8px 12px; border: 1px solid #C9C0AE; border-radius: 6px;">action tool</span>
+<span aria-hidden="true" style="color: #B3261E;">→</span>
+<span style="padding: 8px 12px; background: #F8E4E0; border: 1px solid #E2B2A9; border-radius: 6px; color: #B3261E;">exfiltration</span>
+<span style="flex: 1 1 160px; text-align: right; color: #6E6A61; letter-spacing: 0.04em;">FIG. 01 · AML.T0051.001</span>
+</span>
+</a>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 24px;">
+<a href="Project.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #DCD5C7; border-radius: 10px; color: #1E1D1A;">
+<span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em;"><span style="display: inline-flex; align-items: center; gap: 12px;"><span style="color: #1D6B66;">PRJ-02</span><span style="display: inline-flex; align-items: center; gap: 8px; color: #6E6A61;"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; border: 1px solid #6E6A61; box-sizing: border-box;"></span>PLANNED</span></span><span style="color: #6E6A61;">KQL · SPL · GO</span></span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; line-height: 1.3;">Telemetry for AI assistants and agents</span>
+<span style="font-size: 15px; color: #5A564E;">A logging schema and sample detections for AI tool activity, with hunting queries in KQL and SPL.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5A564E;">ai-tool-telemetry</span>
+</a>
+<a href="Project.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #DCD5C7; border-radius: 10px; color: #1E1D1A;">
+<span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em;"><span style="display: inline-flex; align-items: center; gap: 12px;"><span style="color: #1D6B66;">PRJ-03</span><span style="display: inline-flex; align-items: center; gap: 8px; color: #1E1D1A;"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #1E1D1A;"></span>LIVE</span></span><span style="color: #6E6A61;">ASTRO · CLOUDFLARE</span></span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; line-height: 1.3;">This site, hardened</span>
+<span style="font-size: 15px; color: #5A564E;">Astro on Cloudflare Pages with strict security headers, DMARC and no trackers. Written up in LOG-001.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5A564E;">wesoly.dev</span>
+</a>
+</div>
+</section>
+
+<section id="background" style="padding: 72px 0 96px; border-top: 1px solid #DCD5C7;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 32px;">
+<h2 style="margin: 0; display: flex; align-items: baseline; gap: 16px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 34px; letter-spacing: -0.01em;"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 13px; letter-spacing: 0.04em; color: #1D6B66;">§ 03</span>Background</h2>
+<a href="Contact.html" style="font-size: 15px;">Get in touch →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 72px;">
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+<p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; line-height: 1.45;">At work I chase incidents. Outside of it, I mostly chase the next long run.</p>
+<p style="margin: 0; color: #3A3833;">Day to day I work in incident response: working out whether an alert is real, scoping what an attacker touched, and getting things back to a known-good state. Between incidents I go threat hunting across EDR and SIEM telemetry, starting from an ATT&amp;CK technique or a hunch and working backwards through the data.</p>
+<p style="margin: 0; color: #3A3833;">The best hunts end as detections, so nobody has to ask the same question by hand twice. I've started asking those questions about AI systems too: what an agent with tool access leaves in the logs, what it doesn&#39;t, and what a responder would need to see when one gets tricked.</p>
+<p style="margin: 0; color: #3A3833;">Running is my reset. I follow a structured plan, mostly building towards half marathons, and log every run on a Garmin. Old data-engineering habits: I still can&#39;t resist looking at the charts afterwards.</p>
+</div>
+<dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; border-top: 1px solid #1E1D1A;">
+<div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid #DCD5C7;"><span aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #1D6B66; padding-top: 2px;">01</span><div><dt style="font-weight: 600; font-size: 15px;">Incident response</dt><dd style="margin: 0; font-size: 15px; color: #5A564E;">Triage, investigation and containment, from first alert to lessons learned.</dd></div></div>
+<div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid #DCD5C7;"><span aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #1D6B66; padding-top: 2px;">02</span><div><dt style="font-weight: 600; font-size: 15px;">Detection &amp; hunting</dt><dd style="margin: 0; font-size: 15px; color: #5A564E;">Threat hunting and IOC/TTP analysis mapped to MITRE ATT&amp;CK.</dd></div></div>
+<div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid #DCD5C7;"><span aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #1D6B66; padding-top: 2px;">03</span><div><dt style="font-weight: 600; font-size: 15px;">AI security</dt><dd style="margin: 0; font-size: 15px; color: #5A564E;">How LLMs and agents get attacked, and what responders need to see when they do.</dd></div></div>
+</dl>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 48px; margin-top: 48px; padding-top: 24px; border-top: 1px solid #DCD5C7;">
+<h3 style="flex: 0 0 140px; margin: 0; padding-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; color: #6E6A61;">CERTIFICATIONS</h3>
+<ul style="flex: 1 1 400px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px;">
+<li style="display: flex; flex-direction: column; gap: 2px; padding: 12px 18px; background: #EDE8DD; border: 1px solid #DCD5C7; border-radius: 6px;"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 500;">CompTIA Security+</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.05em; color: #6E6A61;">CERT-01 · [YEAR]</span></li>
+<li style="display: flex; flex-direction: column; gap: 2px; padding: 12px 18px; border: 1px dashed #C9C0AE; border-radius: 6px;"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #5A564E;">[Next certification]</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.05em; color: #6E6A61;">CERT-02 · PENDING</span></li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 48px; margin-top: 24px; padding-top: 24px; border-top: 1px solid #DCD5C7;">
+<h3 style="flex: 0 0 140px; margin: 0; padding-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; color: #6E6A61;">TOOLS</h3>
+<ul style="flex: 1 1 400px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px;">
+<li style="padding: 6px 14px; border: 1px solid #C9C0AE; border-radius: 999px;">Splunk · SPL</li>
+<li style="padding: 6px 14px; border: 1px solid #C9C0AE; border-radius: 999px;">Google SecOps · YARA-L</li>
+<li style="padding: 6px 14px; border: 1px solid #C9C0AE; border-radius: 999px;">CrowdStrike Falcon · CQL</li>
+<li style="padding: 6px 14px; border: 1px solid #C9C0AE; border-radius: 999px;">Microsoft Defender XDR · KQL</li>
+<li style="padding: 6px 14px; border: 1px solid #C9C0AE; border-radius: 999px;">Torq · SOAR</li>
+<li style="padding: 6px 14px; border: 1px solid #C9C0AE; border-radius: 999px;">Wiz</li>
+<li style="padding: 6px 14px; border: 1px solid #C9C0AE; border-radius: 999px;">Proofpoint</li>
+<li style="padding: 6px 14px; border: 1px solid #C9C0AE; border-radius: 999px;">MITRE ATT&amp;CK · ATLAS</li>
+<li style="padding: 6px 14px; border: 1px solid #C9C0AE; border-radius: 999px;">Python</li>
+<li style="padding: 6px 14px; border: 1px solid #C9C0AE; border-radius: 999px;">Go (learning)</li>
+</ul>
+</div>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0 48px; border-top: 1px solid #DCD5C7; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: #6E6A61;">
+<span>© 2026 MICHAŁ WESOŁY</span>
+<span style="display: flex; flex-wrap: wrap; gap: 0 24px;">
+<a href="mailto:michal@wesoly.dev" style="display: inline-flex; align-items: center; min-height: 44px; color: #5A564E;">michal@wesoly.dev</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; color: #5A564E;">GitHub ↗</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; color: #5A564E;">LinkedIn ↗</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; color: #5A564E;">RSS</a>
+</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+</body>
+</html>

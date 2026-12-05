@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 52 952 292" role="img" aria-labelledby="fig01-title fig01-desc" class="diagram">
+  <title id="fig01-title">FIG. 01 — Indirect prompt injection through an agent's tools, and where to log it</title>
+  <desc id="fig01-desc">Attack path: untrusted input, across a trust boundary, into a retrieval tool, then the LLM agent, then an action tool, ending in exfiltration. Log points: D1 under the retrieval tool (retrieved URL and content hash), D2 under the agent (full prompt and system context), D3 under the action tool (tool name, arguments, caller).</desc>
+  <style>
+    .diagram { font-family: var(--wd-font-sans, Inter, system-ui, sans-serif); }
+    .box        { fill: var(--wd-bg, #F6F3EC); stroke: var(--wd-line-strong, #C9C0AE); stroke-width: 1; }
+    .box-key    { fill: var(--wd-bg, #F6F3EC); stroke: var(--wd-text, #1E1D1A); stroke-width: 1.5; }
+    .box-attacker { fill: var(--wd-bg, #F6F3EC); stroke: var(--wd-signal, #B3261E); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .box-impact { fill: var(--wd-signal-tint, #F8E4E0); stroke: var(--wd-signal-line, #E2B2A9); stroke-width: 1; }
+    .box-log    { fill: var(--wd-accent-tint, #E1EDEA); stroke: var(--wd-accent-line, #A9CFC9); stroke-width: 1; }
+    .label      { font-size: 14px; font-weight: 600; fill: var(--wd-text, #1E1D1A); }
+    .sub        { font-family: var(--wd-font-mono, "JetBrains Mono", monospace); font-size: 12px; fill: var(--wd-text-muted, #5A564E); }
+    .log-text   { font-size: 13px; fill: var(--wd-text, #1E1D1A); }
+    .log-id     { font-family: var(--wd-font-mono, "JetBrains Mono", monospace); font-weight: 600; fill: var(--wd-accent, #1D6B66); }
+    .red        { fill: var(--wd-signal, #B3261E); }
+    .lane       { font-family: var(--wd-font-mono, "JetBrains Mono", monospace); font-size: 12px; letter-spacing: 0.06em; }
+    .lane-red   { fill: var(--wd-signal, #B3261E); }
+    .lane-teal  { fill: var(--wd-accent, #1D6B66); }
+    .lane-muted { font-size: 11px; fill: var(--wd-text-faint, #6E6A61); }
+    .arrow-attack { stroke: var(--wd-signal, #B3261E); stroke-width: 2; fill: none; stroke-linecap: round; }
+    .arrow-log    { stroke: var(--wd-accent, #1D6B66); stroke-width: 2; fill: none; stroke-dasharray: 5 4; stroke-linecap: butt; }
+    .boundary     { stroke: var(--wd-line-strong, #C9C0AE); stroke-width: 1.5; fill: none; stroke-dasharray: 4 5; }
+    .head-attack  { fill: var(--wd-signal, #B3261E); }
+    .head-log     { fill: var(--wd-accent, #1D6B66); }
+  </style>
+  <defs>
+    <marker id="fig01-head-attack" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 Z" class="head-attack"/>
+    </marker>
+    <marker id="fig01-head-log" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 Z" class="head-log"/>
+    </marker>
+  </defs>
+
+  <!-- lane labels -->
+  <text x="8" y="76" class="lane lane-red">ATTACK PATH</text>
+  <text x="8" y="302" class="lane lane-teal">LOG HERE</text>
+
+  <!-- trust boundary -->
+  <line x1="178" y1="100" x2="178" y2="220" class="boundary"/>
+  <text x="178" y="240" text-anchor="middle" class="lane lane-muted">TRUST BOUNDARY</text>
+
+  <!-- arrows: the line ends where the 10px head starts; the tip stops 1px short of the box -->
+  <line x1="152" y1="160" x2="193" y2="160" class="arrow-attack" marker-end="url(#fig01-head-attack)"/>
+  <line x1="348" y1="160" x2="389" y2="160" class="arrow-attack" marker-end="url(#fig01-head-attack)"/>
+  <line x1="544" y1="160" x2="585" y2="160" class="arrow-attack" marker-end="url(#fig01-head-attack)"/>
+  <line x1="740" y1="160" x2="781" y2="160" class="arrow-attack" marker-end="url(#fig01-head-attack)"/>
+
+  <!-- log arrows -->
+  <line x1="276" y1="204" x2="276" y2="253" class="arrow-log" marker-end="url(#fig01-head-log)"/>
+  <line x1="472" y1="204" x2="472" y2="253" class="arrow-log" marker-end="url(#fig01-head-log)"/>
+  <line x1="668" y1="204" x2="668" y2="253" class="arrow-log" marker-end="url(#fig01-head-log)"/>
+
+  <!-- attack path boxes: 144 x 88, 52px gaps, centre line y = 160 -->
+  <rect x="8" y="116" width="144" height="88" rx="8" class="box-attacker"/>
+  <text x="20" y="146" class="label red">Untrusted input</text>
+  <text x="20" y="168" class="sub red">web · email ·</text>
+  <text x="20" y="185" class="sub red">file</text>
+
+  <rect x="204" y="116" width="144" height="88" rx="8" class="box"/>
+  <text x="216" y="146" class="label">Retrieval tool</text>
+  <text x="216" y="168" class="sub">fetch · search ·</text>
+  <text x="216" y="185" class="sub">RAG</text>
+
+  <rect x="400" y="116" width="144" height="88" rx="8" class="box-key"/>
+  <text x="412" y="146" class="label">LLM agent</text>
+  <text x="412" y="168" class="sub">plans the next</text>
+  <text x="412" y="185" class="sub">step</text>
+
+  <rect x="596" y="116" width="144" height="88" rx="8" class="box"/>
+  <text x="608" y="146" class="label">Action tool</text>
+  <text x="608" y="168" class="sub">send_email ·</text>
+  <text x="608" y="185" class="sub">http_post</text>
+
+  <rect x="792" y="116" width="144" height="88" rx="8" class="box-impact"/>
+  <text x="804" y="146" class="label red">Exfiltration</text>
+  <text x="804" y="168" class="sub red">data leaves the</text>
+  <text x="804" y="185" class="sub red">tenant</text>
+
+  <!-- log boxes: 144 x 72 -->
+  <rect x="204" y="264" width="144" height="72" rx="8" class="box-log"/>
+  <text x="216" y="294" class="log-text"><tspan class="log-id">D1</tspan> retrieved URL +</text>
+  <text x="216" y="313" class="log-text">content hash</text>
+
+  <rect x="400" y="264" width="144" height="72" rx="8" class="box-log"/>
+  <text x="412" y="294" class="log-text"><tspan class="log-id">D2</tspan> full prompt +</text>
+  <text x="412" y="313" class="log-text">system context</text>
+
+  <rect x="596" y="264" width="144" height="72" rx="8" class="box-log"/>
+  <text x="608" y="294" class="log-text"><tspan class="log-id">D3</tspan> tool name,</text>
+  <text x="608" y="313" class="log-text">arguments, caller</text>
+</svg>
