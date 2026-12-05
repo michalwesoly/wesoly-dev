@@ -111,14 +111,14 @@ const rowLabel =
       <dl class="m-0 flex min-w-0 flex-[1_1_300px] flex-col border-t border-fg">
         {
           FOCUS.map(({ title, text }, i) => (
-            <div class="grid grid-cols-[40px_minmax(0,1fr)] gap-x-3 gap-y-1 border-b border-line py-4">
-              <span aria-hidden="true" class="pt-0.5 font-mono text-xs text-accent">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <dt class="text-[15px] font-semibold">{title}</dt>
-                <dd class="m-0 text-[15px] text-fg-muted">{text}</dd>
-              </div>
+            <div class="border-b border-line py-4">
+              <dt class="flex gap-3 text-[15px] font-semibold">
+                <span aria-hidden="true" class="w-10 shrink-0 pt-0.5 font-mono text-xs font-normal text-accent">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {title}
+              </dt>
+              <dd class="m-0 mt-1 pl-[52px] text-[15px] text-fg-muted">{text}</dd>
             </div>
           ))
         }
