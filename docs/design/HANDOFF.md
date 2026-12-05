@@ -114,7 +114,7 @@ HIGH severity and warnings. Never decoration, never links.
 
 ### Home `/` (mockups/Main.html)
 1. Hero: h1, two paragraphs and the two links exactly as in the mockup.
-   h1 ends with "teach me" in italic accent.
+   h1 ends with "work" in italic accent.
 2. Now box (right of hero on desktop, below on mobile). Content comes from
    `src/data/now.ts` (array of strings with optional links + a month label)
    so Michał can update it without touching the layout.
