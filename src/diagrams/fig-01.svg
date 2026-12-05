@@ -16,7 +16,7 @@
     .lane       { font-family: var(--wd-font-mono, "JetBrains Mono", monospace); font-size: 12px; letter-spacing: 0.06em; }
     .lane-red   { fill: var(--wd-signal, #B3261E); }
     .lane-teal  { fill: var(--wd-accent, #1D6B66); }
-    .lane-muted { font-size: 11px; fill: var(--wd-text-faint, #6E6A61); }
+    .lane-muted { font-size: 11px; fill: var(--wd-text-faint, #6B675E); }
     .arrow-attack { stroke: var(--wd-signal, #B3261E); stroke-width: 2; fill: none; stroke-linecap: round; }
     .arrow-log    { stroke: var(--wd-accent, #1D6B66); stroke-width: 2; fill: none; stroke-dasharray: 5 4; stroke-linecap: butt; }
     .boundary     { stroke: var(--wd-line-strong, #C9C0AE); stroke-width: 1.5; fill: none; stroke-dasharray: 4 5; }

@@ -89,7 +89,7 @@ Define in the global stylesheet; dark values under `[data-theme="dark"]`.
 | `--wd-line-strong` | `#C9C0AE` | `#4A463F` |
 | `--wd-text` | `#1E1D1A` | `#ECE7DC` |
 | `--wd-text-muted` | `#5A564E` | `#ADA79B` |
-| `--wd-text-faint` | `#6E6A61` | `#958F83` |
+| `--wd-text-faint` | `#6B675E` | `#958F83` |
 | `--wd-accent` (teal) | `#1D6B66` | `#6CC2B8` |
 | `--wd-accent-tint` | `#E1EDEA` | `#1A2C29` |
 | `--wd-accent-line` | `#A9CFC9` | `#2F5A55` |

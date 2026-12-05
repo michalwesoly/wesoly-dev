@@ -3,4 +3,5 @@
 // inside their own box instead of widening the page.
 ---
 
-<div class="wd-table"><table><slot /></table></div>
+<!-- tabindex lets keyboard users scroll a wide table sideways. -->
+<div class="wd-table" tabindex="0" role="region" aria-label="Table"><table><slot /></table></div>

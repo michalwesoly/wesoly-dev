@@ -16,5 +16,5 @@ const { num, title, linkHref, linkLabel } = Astro.props;
   <h2 class="wd-h2 m-0 flex items-baseline gap-4">
     <span class="wd-section-num">§ {num}</span>{title}
   </h2>
-  {linkHref && <a href={linkHref} class="text-[15px]">{linkLabel} &rarr;</a>}
+  {linkHref && <a href={linkHref} class="inline-flex min-h-11 items-center text-[15px]">{linkLabel} &rarr;</a>}
 </div>

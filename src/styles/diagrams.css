@@ -94,7 +94,7 @@ svg.diagram .lane-teal {
 
 svg.diagram .lane-muted {
   font-size: 11px;
-  fill: var(--wd-text-faint, #6E6A61);
+  fill: var(--wd-text-faint, #6B675E);
 }
 
 svg.diagram .arrow-attack {

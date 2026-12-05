@@ -60,6 +60,10 @@ function cspSafeColours() {
               node.properties.className = [...[existing].flat(), cls];
             }
           }
+          // Let keyboard users scroll long lines sideways.
+          if (node.tagName === "pre") {
+            node.properties = { ...node.properties, tabIndex: 0 };
+          }
           // Language on the right of the title bar ("YAML", "TXT").
           if (node.tagName === "figcaption" && codeBlock.language) {
             node.children.push({

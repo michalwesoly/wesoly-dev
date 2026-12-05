@@ -22,7 +22,8 @@ const { num, caption, refs } = Astro.props;
     <span><span class="text-accent">FIG. {num}</span> — {caption}</span>
     {refs && <span class="text-fg-faint">{refs}</span>}
   </figcaption>
-  <div class="overflow-x-auto">
+  <!-- tabindex lets keyboard users scroll a wide figure sideways. -->
+  <div class="overflow-x-auto" tabindex="0" role="region" aria-label={`FIG. ${num}`}>
     <slot />
   </div>
 </figure>
