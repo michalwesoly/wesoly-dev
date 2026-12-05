@@ -34,13 +34,6 @@
   --color-signal-line: var(--wd-signal-line);
   --color-code-bg: var(--wd-code-bg);
 
-  /* Old names from the previous design, still used by pages not yet rebuilt.
-     Remove once every page uses the fg-* names (milestone 6). */
-  --color-ink: var(--wd-text);
-  --color-ink-soft: var(--wd-text-2);
-  --color-ink-faint: var(--wd-text-muted);
-  --color-muted: var(--wd-text-faint);
-
   --font-serif: var(--wd-font-serif);
   --font-sans: var(--wd-font-sans);
   --font-mono: var(--wd-font-mono);
@@ -112,21 +105,13 @@
 }
 
 @layer components {
-  /* Small uppercase mono labels (eyebrows, tags, status). */
+  /* Small uppercase mono label (used by EmptyNote). */
   .wd-label {
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--wd-text-faint);
-  }
-
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-accent);
   }
 
   /* Page title: serif, fluid size (about 36px on phones, 52px on desktop). */
@@ -153,17 +138,6 @@
     font-size: 13px;
     letter-spacing: 0.04em;
     color: var(--wd-accent);
-  }
-
-  /* Card links: keep the text colour, no underline on hover. */
-  .card-link,
-  .card-link:hover {
-    color: var(--color-ink);
-    text-decoration: none;
-  }
-
-  .card-link:hover {
-    border-color: var(--color-line-strong);
   }
 
   /* ---------- Post and project body, rendered from MDX ----------

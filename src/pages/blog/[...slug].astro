@@ -33,7 +33,12 @@ const relatedProject = await getProjectById(related);
 const metaLabel = "text-[11px] tracking-[0.08em] text-fg-faint";
 ---
 
-<BaseLayout title={title} description={description} type="article">
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  publishedTime={draft ? undefined : date}
+>
   <article class="pt-12 pb-24 sm:pt-[72px]">
     <header class="mx-auto max-w-[720px]">
       <a href="/blog/" class="inline-flex min-h-11 items-center font-mono text-[13px] text-fg-muted"
