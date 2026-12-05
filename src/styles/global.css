@@ -6,6 +6,9 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 
+/* `dark:` classes follow the site's own theme switch, not only the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* Design tokens. Tailwind turns these into classes like bg-bg, text-ink, border-line. */
 @theme {
   --color-bg: #f6f3ec;
@@ -48,7 +51,9 @@
     color 350ms ease,
     border-color 350ms ease,
     fill 350ms ease,
-    stroke 350ms ease !important;
+    stroke 350ms ease,
+    opacity 350ms ease,
+    transform 350ms ease !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
