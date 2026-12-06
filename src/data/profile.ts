@@ -20,7 +20,8 @@ export const FOCUS = [
 // placeholder; set pending to false and add the year once it is earned.
 export const CERTIFICATIONS: { name: string; year?: string; pending?: boolean }[] = [
   { name: "CompTIA Security+", year: "2025" },
-  { name: "[Next certification]", pending: true },
+  { name: "CompTIA SecAI+", pending: true },
+  { name: "Microsoft SC-500", pending: true },
 ];
 
 export const TOOLS = [
